@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mutu Inap - Sampling Kesesuaian Fornas</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230284C7'/%3E%3Cpath d='M25 15c0-1.657 1.343-3 3-3s3 1.343 3 3v16a1 1 0 0 0 1 1 1 1 0 0 0 1-1V15c0-1.657 1.343-3 3-3s3 1.343 3 3v16c0 5.523-4.477 10-10 10s-10-4.477-10-10V15zm7 26v10.5M32 54.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11 20a17 17 0 0 0 0 12M6 16a23 23 0 0 0 0 20M53 20a17 17 0 0 1 0 12M58 16a23 23 0 0 1 0 20' fill='none' stroke='%23BAE6FD' stroke-width='3.2' stroke-linecap='round' opacity='0.85'/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS: STRIPE ANALYTICAL AUDIT × CERULEAN BLUE (LIGHT & DARK)
+       ========================================================================= */
+    :root {
+      --canvas: #F6F9FC;
+      --surface: #FFFFFF;
+      --sidebar: #FAFCFF;
+      --subtle: #EDF4FA;
+      --border: #D8E4EE;
+      --border-strong: #BDD2E5;
+
+      --ink: #0A2540;
+      --ink-sec: #425466;
+      --ink-mute: #697386;
+
+      --pri: #0077B6;
+      --pri-hover: #025E92;
+      --pri-ink: #FFFFFF;
+      --pri-soft: #E6F4FA;
+      --pri-border: #BAE0F3;
+
+      --ok-ink: #0E7C52;
+      --ok-bg: #E8F8F1;
+      --ok-border: #B6E7D2;
+
+      --warn-ink: #B45309;
+      --warn-bg: #FEF6E6;
+      --warn-border: #F8D99B;
+
+      --neg-ink: #C81E1E;
+      --neg-bg: #FDECEC;
+      --neg-border: #F8BABA;
+
+      --shadow-card: 0 2px 5px -1px rgba(10, 37, 64, 0.06), 0 1px 2px -1px rgba(10, 37, 64, 0.04);
+      --focus-ring: rgba(0, 119, 182, 0.28);
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --canvas: #0B1522;
+        --surface: #112032;
+        --sidebar: #0E1A2B;
+        --subtle: #162940;
+        --border: #1F344D;
+        --border-strong: #2E4A6B;
+
+        --ink: #F0F6FC;
+        --ink-sec: #B2C5D9;
+        --ink-mute: #89A2BC;
+
+        --pri: #38BDF8;
+        --pri-hover: #7DD3FC;
+        --pri-ink: #062033;
+        --pri-soft: #132E47;
+        --pri-border: #1E496E;
+
+        --ok-ink: #34D399;
+        --ok-bg: #0E2D25;
+        --ok-border: #1B5243;
+
+        --warn-ink: #FBBF24;
+        --warn-bg: #31230D;
+        --warn-border: #593F18;
+
+        --neg-ink: #FB7185;
+        --neg-bg: #361620;
+        --neg-border: #63273A;
+
+        --shadow-card: 0 2px 6px -1px rgba(0, 0, 0, 0.35), 0 1px 3px -1px rgba(0, 0, 0, 0.25);
+        --focus-ring: rgba(56, 189, 248, 0.32);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --canvas: #0B1522;
+      --surface: #112032;
+      --sidebar: #0E1A2B;
+      --subtle: #162940;
+      --border: #1F344D;
+      --border-strong: #2E4A6B;
+
+      --ink: #F0F6FC;
+      --ink-sec: #B2C5D9;
+      --ink-mute: #89A2BC;
+
+      --pri: #38BDF8;
+      --pri-hover: #7DD3FC;
+      --pri-ink: #062033;
+      --pri-soft: #132E47;
+      --pri-border: #1E496E;
+
+      --ok-ink: #34D399;
+      --ok-bg: #0E2D25;
+      --ok-border: #1B5243;
+
+      --warn-ink: #FBBF24;
+      --warn-bg: #31230D;
+      --warn-border: #593F18;
+
+      --neg-ink: #FB7185;
+      --neg-bg: #361620;
+      --neg-border: #63273A;
+
+      --shadow-card: 0 2px 6px -1px rgba(0, 0, 0, 0.35), 0 1px 3px -1px rgba(0, 0, 0, 0.25);
+      --focus-ring: rgba(56, 189, 248, 0.32);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      overflow-x: hidden;
+    }
+
+    .tnum, table td, table th { font-variant-numeric: tabular-nums; }
+
+    .s-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .s-subtle {
+      background-color: var(--subtle);
+      border: 1px solid var(--border);
+    }
+
+    .s-divider { border-color: var(--border); }
+    .text-ink { color: var(--ink); }
+    .text-sec { color: var(--ink-sec); }
+    .text-mute { color: var(--ink-mute); }
+    .text-pri { color: var(--pri); }
+
+    /* =========================================================================
+       NATIVE ACCESSIBLE FILE INPUT (NEVER display:none)
+       ========================================================================= */
+    .file-input-accessible {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       LAYOUT SHELL: SIDEBAR 240PX DESKTOP, SLIDE-OVER DRAWER MOBILE (< 960px)
+       ========================================================================= */
+    .app-shell { display: flex; min-height: 100vh; }
+
+    .app-sidebar {
+      width: 240px;
+      flex-shrink: 0;
+      background-color: var(--sidebar);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .app-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      margin-left: 240px;
+    }
+
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(10, 37, 64, 0.45);
+      z-index: 35;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .mobile-only { display: none; }
+
+    @media (max-width: 959px) {
+      .app-sidebar { transform: translateX(-100%); }
+      .app-sidebar.is-open { transform: translateX(0); }
+      .sidebar-backdrop.is-open { opacity: 1; pointer-events: auto; }
+      .app-main { margin-left: 0; }
+      .mobile-only { display: inline-flex; }
+    }
+
+    /* =========================================================================
+       NAVIGATION & INTERACTIVE CONTROLS
+       ========================================================================= */
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-sec);
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-link:hover { background-color: var(--subtle); color: var(--ink); }
+    .nav-link.is-active { background-color: var(--pri-soft); color: var(--pri); font-weight: 600; }
+
+    .btn-primary {
+      background-color: var(--pri);
+      color: var(--pri-ink);
+      border: 1px solid var(--pri);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) { background-color: var(--pri-hover); border-color: var(--pri-hover); }
+    .btn-primary:disabled, .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-secondary:hover:not(:disabled) { background-color: var(--subtle); border-color: var(--border-strong); }
+
+    .btn-tint {
+      background-color: var(--pri-soft);
+      color: var(--pri);
+      border: 1px solid var(--pri-border);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-tint:hover { border-color: var(--pri); }
+
+    .btn-danger {
+      background-color: var(--neg-bg);
+      color: var(--neg-ink);
+      border: 1px solid var(--neg-border);
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.15s ease;
+    }
+    .btn-danger:hover { opacity: 0.85; }
+
+    .s-input {
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .s-input:hover { border-color: var(--border-strong); }
+    .s-input:focus {
+      outline: none;
+      border-color: var(--pri);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, label:focus-visible, [role="button"]:focus-visible {
+      outline: 2px solid var(--pri);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================================
+       COMPACT DUAL UPLOAD SLOTS (OBAT & ALKES)
+       ========================================================================= */
+    .upload-slot {
+      position: relative;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .upload-slot:hover { border-color: var(--border-strong); }
+    .upload-slot.is-active {
+      border: 2px solid var(--pri);
+      background-color: var(--pri-soft);
+    }
+    .upload-slot.is-dragover {
+      border: 2px dashed var(--pri);
+      background-color: var(--pri-soft);
+    }
+
+    .copy-chip {
+      background-color: var(--surface);
+      color: var(--ink-sec);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .copy-chip:hover {
+      background-color: var(--pri-soft);
+      color: var(--pri);
+      border-color: var(--pri-border);
+    }
+
+    /* =========================================================================
+       DATE STRIP & DELETE / RESTORE CHIPS
+       ========================================================================= */
+    .day-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .day-chip-wrap {
+      display: inline-flex;
+      align-items: stretch;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .day-chip-wrap:hover { border-color: var(--border-strong); }
+    .day-chip-wrap.is-active {
+      background-color: var(--pri-soft);
+      border-color: var(--pri);
+    }
+    .day-chip-btn {
+      background: transparent;
+      border: none;
+      color: var(--ink-sec);
+      cursor: pointer;
+      white-space: nowrap;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      min-height: 36px;
+    }
+    .day-chip-wrap.is-active .day-chip-btn { color: var(--pri); font-weight: 600; }
+    .day-del-btn {
+      background: transparent;
+      border: none;
+      border-left: 1px solid var(--border);
+      color: var(--ink-mute);
+      cursor: pointer;
+      padding: 0 8px;
+      font-size: 0.9rem;
+      line-height: 1;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .day-chip-wrap.is-active .day-del-btn { border-left-color: var(--pri-border); }
+    .day-del-btn:hover { background-color: var(--neg-bg); color: var(--neg-ink); }
+
+    .row-del-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-mute);
+      cursor: pointer;
+      border-radius: 6px;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      line-height: 1;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .row-del-btn:hover {
+      background-color: var(--neg-bg);
+      color: var(--neg-ink);
+      border-color: var(--neg-border);
+    }
+
+    /* Semantic Badges */
+    .badge-ok { background-color: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border); }
+    .badge-warn { background-color: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+    .badge-neg { background-color: var(--neg-bg); color: var(--neg-ink); border: 1px solid var(--neg-border); }
+    .badge-pri { background-color: var(--pri-soft); color: var(--pri); border: 1px solid var(--pri-border); }
+
+    /* =========================================================================
+       AUDIT TABLES
+       ========================================================================= */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--surface);
+    }
+    .s-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+    .s-table th, .s-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: top;
+    }
+    .s-table thead th {
+      background-color: var(--subtle);
+      color: var(--ink-mute);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      white-space: nowrap;
+    }
+    .s-table th.l, .s-table td.l { text-align: left; }
+    .s-table tbody tr:hover { background-color: var(--canvas); }
+    .s-table tbody tr:last-child td { border-bottom: none; }
+    .s-table tfoot td {
+      background-color: var(--subtle);
+      color: var(--ink);
+      font-weight: 600;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: none;
+    }
+    .table-scroll { max-height: 48vh; overflow: auto; }
+    .rekap-row { cursor: pointer; }
+
+    /* =========================================================================
+       MODAL OVERLAY (FIREBASE SETTINGS)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(10, 37, 64, 0.55);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.hidden { display: none; }
+
+    /* =========================================================================
+       PRINT STYLESHEET
+       ========================================================================= */
+    @media print {
+      .noprint, .cc, .app-sidebar, .sidebar-backdrop, .modal-backdrop { display: none !important; }
+      .app-main { margin-left: 0 !important; }
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      .s-card, .s-subtle, .table-wrap {
+        background: #FFFFFF !important;
+        border: 1px solid #CBD5E1 !important;
+        box-shadow: none !important;
+      }
+      .s-table thead th, .s-table tfoot td {
+        background: #F1F5F9 !important;
+        color: #000000 !important;
+        position: static !important;
+      }
+      .table-scroll { max-height: none !important; overflow: visible !important; }
+      main { padding: 0 !important; max-width: 100% !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKDROP MOBILE SIDEBAR -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop noprint" aria-hidden="true"></div>
+
+  <div class="app-shell">
+
+    <!-- =====================================================================
+         LEFT SIDEBAR (240PX DESKTOP, SLIDE-OVER MOBILE)
+         ===================================================================== -->
+    <aside id="sidebar" class="app-sidebar noprint" aria-label="Navigasi utama">
+      <div class="h-16 px-4 flex items-center justify-between border-b s-divider shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs tracking-tight shrink-0" style="background-color: var(--pri); color: var(--pri-ink);" aria-hidden="true">
+            MI
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm font-bold tracking-tight text-ink truncate">Mutu Inap</span>
+              <span id="sidebarSourceBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full badge-pri shrink-0">Obat</span>
+            </div>
+            <div class="text-[11px] font-medium text-mute truncate">Audit Fornas</div>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" type="button" class="mobile-only p-2 rounded-lg text-sec hover:text-ink min-h-[40px] min-w-[40px] items-center justify-center" aria-label="Tutup menu navigasi">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- URUTAN MENU SIDEBAR SESUAI URUTAN HALAMAN -->
+      <nav class="flex-1 p-3 space-y-1 overflow-y-auto" aria-label="Bagian halaman">
+        <div class="px-3 pt-1 pb-2 text-[11px] font-semibold uppercase tracking-wider text-mute">Audit Harian</div>
+
+        <a href="#sec-sampel" class="nav-link is-active" data-nav="sec-sampel">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span class="truncate">Ringkasan &amp; Sampel</span>
+          </span>
+        </a>
+
+        <a href="#sec-rekap" class="nav-link" data-nav="sec-rekap">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span class="truncate">Rekap Semua Hari</span>
+          </span>
+        </a>
+
+        <a href="#sec-rm" class="nav-link" data-nav="sec-rm">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <span class="truncate">Cek Nomor RM</span>
+          </span>
+        </a>
+
+        <a href="#sec-pasien" class="nav-link" data-nav="sec-pasien">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span class="truncate">Rekap per Pasien</span>
+          </span>
+        </a>
+
+        <a href="#sec-keluar" class="nav-link" data-nav="sec-keluar">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <span class="truncate">Resep Dikeluarkan</span>
+          </span>
+          <span id="navBadBadge" class="hidden text-[11px] font-semibold px-1.5 py-0.5 rounded-md badge-neg tnum">0</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer: Pengaturan Firebase & Tema -->
+      <div class="p-3.5 border-t s-divider space-y-2.5 shrink-0">
+        <p class="text-[11px] leading-relaxed text-mute">
+          Nama pasien tidak pernah ditampilkan maupun disimpan ke cloud.
+        </p>
+        <button id="openFirebaseBtn" type="button" class="btn-tint w-full rounded-lg px-3 py-2 text-xs font-semibold min-h-[38px] inline-flex items-center justify-center gap-2">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+          </svg>
+          <span>Pengaturan Firebase</span>
+        </button>
+        <button id="themeBtn" type="button" class="btn-secondary w-full rounded-lg px-3 py-2 text-xs font-medium min-h-[38px] inline-flex items-center justify-center gap-2" aria-label="Ganti tema terang atau gelap">
+          <svg id="iconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+          <span id="themeLabel">Mode Gelap</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         MAIN CONTENT AREA
+         ===================================================================== -->
+    <div class="app-main">
+
+      <!-- TOPBAR LENGKET -->
+      <header class="sticky top-0 z-20 border-b s-divider noprint" style="background-color: var(--surface);">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button id="openSidebarBtn" type="button" class="mobile-only btn-secondary rounded-lg min-h-[42px] min-w-[42px] items-center justify-center shrink-0" aria-label="Buka menu navigasi">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-base sm:text-lg font-bold tracking-tight text-ink truncate">Sampling Kesesuaian Fornas</h1>
+                <span id="headerSourceBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full badge-pri shrink-0">Obat</span>
+              </div>
+              <div id="headerFileMeta" class="hidden text-xs text-mute truncate tnum"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <!-- Badge Status Cloud Firebase (klik untuk buka pengaturan) -->
+            <button id="cloudStatusBadge" type="button" class="rounded-full px-2.5 py-1.5 text-[11px] font-semibold badge-warn inline-flex items-center gap-1.5 cursor-pointer" title="Klik untuk Pengaturan Firebase">
+              <span id="cloudDot" class="w-2 h-2 rounded-full shrink-0" style="background-color: currentColor;"></span>
+              <span id="cloudStatusText" class="hidden sm:inline">Menghubungkan...</span>
+            </button>
+
+            <button id="topCopyBtn" type="button" disabled class="btn-primary rounded-lg px-3.5 py-2 text-xs font-semibold min-h-[38px] inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 hidden sm:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Salin 3 kolom</span>
+            </button>
+            <button id="topPrintBtn" type="button" disabled class="btn-secondary rounded-lg px-3 py-2 text-xs font-medium min-h-[38px] hidden sm:inline-flex items-center gap-1.5">
+              <span>Cetak</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- WORKSPACE -->
+      <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 flex-1 space-y-5">
+
+        <!-- INPUT FILE NATIVE ACCESSIBLE (BUKAN display:none) -->
+        <input type="file" id="file-obat" class="file-input-accessible"
+          accept=".xlsx,.xlsm,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+          aria-label="Pilih File Laporan Obat">
+        <input type="file" id="file-alkes" class="file-input-accessible"
+          accept=".xlsx,.xlsm,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+          aria-label="Pilih File Laporan Alkes">
+
+        <!-- ERROR BANNER -->
+        <div id="errBox" class="hidden rounded-xl px-4 py-3 text-xs sm:text-sm badge-neg flex items-start gap-2.5 noprint" role="alert">
+          <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="errText"></span>
+        </div>
+
+        <!-- LOADING INDICATOR -->
+        <div id="loadingBox" class="hidden s-card rounded-xl px-4 py-3 text-sm text-pri flex items-center gap-3 noprint" role="status" aria-live="polite">
+          <svg class="w-4 h-4 animate-spin shrink-0" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+          <span id="loadingText" class="font-medium">Memproses file Excel dan mengelompokkan resep...</span>
+        </div>
+
+        <!-- ===================================================================
+             BAGIAN 1: PANEL UNGGAH RINGKAS (OBAT & ALKES) + PARAMETER SAMPLING
+             =================================================================== -->
+        <section id="sec-upload" class="space-y-3 noprint" aria-label="Unggah laporan dan parameter sampling">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+            <!-- Slot 1: Laporan Obat -->
+            <div id="slot-obat" class="upload-slot is-active rounded-xl px-4 py-3 min-h-[78px] flex items-center justify-between gap-3" role="button" tabindex="0" aria-label="Pilih tab Laporan Obat">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-semibold text-ink">Laporan Obat</span>
+                  <span id="badge-obat" class="text-[11px] font-semibold px-2 py-0.5 rounded-full badge-pri">Aktif</span>
+                  <span id="cloud-obat" class="hidden text-[10px] font-semibold px-1.5 py-0.5 rounded badge-ok">Cloud</span>
+                </div>
+                <div id="status-obat" class="text-xs text-mute truncate mt-1">Klik tombol Pilih File atau tarik Excel ke sini</div>
+              </div>
+              <!-- Native <label for="file-obat"> tanpa JS .click() -->
+              <label for="file-obat" id="lbl-obat" class="btn-primary rounded-lg px-3.5 py-2 text-xs font-semibold min-h-[38px] inline-flex items-center justify-center shrink-0">
+                Pilih File
+              </label>
+            </div>
+
+            <!-- Slot 2: Laporan Alkes -->
+            <div id="slot-alkes" class="upload-slot rounded-xl px-4 py-3 min-h-[78px] flex items-center justify-between gap-3" role="button" tabindex="0" aria-label="Pilih tab Laporan Alkes">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-semibold text-ink">Laporan Alkes</span>
+                  <span id="badge-alkes" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full badge-pri">Aktif</span>
+                  <span id="cloud-alkes" class="hidden text-[10px] font-semibold px-1.5 py-0.5 rounded badge-ok">Cloud</span>
+                </div>
+                <div id="status-alkes" class="text-xs text-mute truncate mt-1">Klik tombol Pilih File atau tarik Excel ke sini</div>
+              </div>
+              <!-- Native <label for="file-alkes"> tanpa JS .click() -->
+              <label for="file-alkes" id="lbl-alkes" class="btn-secondary rounded-lg px-3.5 py-2 text-xs font-semibold min-h-[38px] inline-flex items-center justify-center shrink-0">
+                Pilih File
+              </label>
+            </div>
+
+          </div>
+
+          <!-- Baris Parameter Sampling -->
+          <div class="s-card rounded-xl px-4 py-3.5">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 items-end">
+              <div class="flex flex-col gap-1">
+                <label for="n" class="text-xs font-medium text-sec">Target/hari</label>
+                <input type="number" id="n" value="20" min="1" class="s-input rounded-lg px-3 py-2 text-sm font-medium tnum min-h-[38px] w-full">
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="mn" class="text-xs font-medium text-sec">Item min</label>
+                <input type="number" id="mn" value="2" min="1" class="s-input rounded-lg px-3 py-2 text-sm font-medium tnum min-h-[38px] w-full">
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="mx" class="text-xs font-medium text-sec">Item maks</label>
+                <input type="number" id="mx" value="8" min="1" class="s-input rounded-lg px-3 py-2 text-sm font-medium tnum min-h-[38px] w-full">
+              </div>
+
+              <div class="flex flex-col gap-1 col-span-2 sm:col-span-1">
+                <label for="mode" class="text-xs font-medium text-sec">Metode</label>
+                <select id="mode" class="s-input rounded-lg px-3 py-2 text-sm font-medium min-h-[38px] w-full cursor-pointer">
+                  <option value="rand">Acak</option>
+                  <option value="seq">Urut sesuai data</option>
+                </select>
+              </div>
+
+              <button id="re" type="button" class="btn-tint rounded-lg px-3.5 py-2 text-sm font-semibold min-h-[38px] col-span-2 sm:col-span-2 lg:col-span-1 inline-flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Acak ulang</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             BAGIAN 2: PILIHAN TANGGAL (#days) + BAR PEMULIHAN TANGGAL DIHAPUS
+             =================================================================== -->
+        <section id="daysWrap" class="hidden noprint space-y-2.5" aria-label="Pemilih tanggal resep">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-mute">Pilihan Tanggal</span>
+            <span id="daysCount" class="text-xs text-mute tnum"></span>
+          </div>
+          <div id="days" class="day-strip" role="group" aria-label="Daftar tanggal"></div>
+          <div id="removedBar" class="hidden s-subtle rounded-lg px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
+        </section>
+
+        <!-- ===================================================================
+             BAGIAN 3: RINGKASAN & SAMPEL (#sec-sampel)
+             =================================================================== -->
+        <div id="outSampel" class="space-y-5"></div>
+
+        <!-- ===================================================================
+             BAGIAN 4: REKAP SEMUA HARI (#sec-rekap)
+             =================================================================== -->
+        <div id="outRekap"></div>
+
+        <!-- ===================================================================
+             BAGIAN 5: CEK SATU NOMOR RM (#sec-rm)
+             =================================================================== -->
+        <section id="sec-rm" class="s-card rounded-xl p-4 sm:p-5 space-y-3.5 noprint" aria-label="Cek satu nomor RM">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="text-sm sm:text-base font-semibold text-ink">Cek Satu Nomor RM</h2>
+                <span id="rmSourceBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full badge-pri">Obat</span>
+              </div>
+              <p class="text-xs text-mute mt-0.5">Telusuri seluruh lembar resep pasien di semua tanggal aktif pada sumber data terpilih.</p>
+            </div>
+          </div>
+          <div class="max-w-md">
+            <label for="rmq" class="block text-xs font-medium text-sec mb-1">Nomor Rekam Medis</label>
+            <div class="relative">
+              <input type="search" id="rmq" placeholder="Ketik nomor RM (nol di depan otomatis diabaikan)" class="s-input rounded-lg pl-3 pr-9 py-2 text-sm w-full min-h-[40px] tnum">
+              <button type="button" id="rmClear" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 text-mute hover:text-ink rounded cursor-pointer" aria-label="Hapus pencarian RM">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div id="rmo" class="space-y-2 text-sm"></div>
+        </section>
+
+        <!-- ===================================================================
+             BAGIAN 6 & 7: REKAP PER PASIEN (#sec-pasien) & RESEP DIKELUARKAN (#sec-keluar)
+             =================================================================== -->
+        <div id="outDetail" class="space-y-5"></div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL PENGATURAN FIREBASE SENDIRI & WORKSPACE ID
+       ========================================================================= -->
+  <div id="fbModal" class="modal-backdrop hidden noprint" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+    <div class="s-card rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="fbModalTitle" class="text-base font-bold text-ink">Pengaturan Cloud Firebase</h2>
+          <p class="text-xs text-mute mt-0.5">Simpan data Excel agar tidak hilang dan bisa diakses dari laptop, tablet, maupun HP.</p>
+        </div>
+        <button id="closeFbModal" type="button" class="p-1.5 rounded-lg text-mute hover:text-ink cursor-pointer" aria-label="Tutup modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Status Koneksi Saat Ini -->
+      <div id="fbModalStatus" class="s-subtle rounded-xl p-3 text-xs space-y-1"></div>
+
+      <!-- Kode Ruang / Workspace ID -->
+      <div class="space-y-1.5">
+        <label for="fbWorkspaceId" class="block text-xs font-semibold text-ink">Kode Ruang / Workspace ID</label>
+        <input type="text" id="fbWorkspaceId" value="mutuinap-rsud" placeholder="contoh: mutuinap-rsud" class="s-input rounded-lg px-3 py-2 text-sm w-full min-h-[38px]">
+        <p class="text-[11px] text-mute">Gunakan Kode Ruang yang sama di semua perangkat agar data Obat &amp; Alkes otomatis tersinkronisasi.</p>
+      </div>
+
+      <!-- Konfigurasi Firebase Sendiri (Opsional jika dihosting mandiri) -->
+      <div class="space-y-2.5 pt-2 border-t s-divider">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-ink">Konfigurasi Firebase Mandiri (Opsional)</span>
+          <span class="text-[11px] text-mute">Untuk GitHub / Vercel / file lokal</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="fbApiKey" class="block text-[11px] font-medium text-sec mb-1">apiKey</label>
+            <input type="text" id="fbApiKey" placeholder="AIzaSy..." class="s-input rounded-lg px-2.5 py-1.5 text-xs w-full">
+          </div>
+          <div>
+            <label for="fbProjectId" class="block text-[11px] font-medium text-sec mb-1">projectId</label>
+            <input type="text" id="fbProjectId" placeholder="mutu-inap-rs" class="s-input rounded-lg px-2.5 py-1.5 text-xs w-full">
+          </div>
+          <div>
+            <label for="fbAuthDomain" class="block text-[11px] font-medium text-sec mb-1">authDomain</label>
+            <input type="text" id="fbAuthDomain" placeholder="mutu-inap-rs.firebaseapp.com" class="s-input rounded-lg px-2.5 py-1.5 text-xs w-full">
+          </div>
+          <div>
+            <label for="fbAppId" class="block text-[11px] font-medium text-sec mb-1">appId</label>
+            <input type="text" id="fbAppId" placeholder="1:12345:web:abcde" class="s-input rounded-lg px-2.5 py-1.5 text-xs w-full">
+          </div>
+          <div>
+            <label for="fbStorageBucket" class="block text-[11px] font-medium text-sec mb-1">storageBucket</label>
+            <input type="text" id="fbStorageBucket" placeholder="mutu-inap-rs.appspot.com" class="s-input rounded-lg px-2.5 py-1.5 text-xs w-full">
+          </div>
+          <div>
+            <label for="fbSenderId" class="block text-[11px] font-medium text-sec mb-1">messagingSenderId</label>
+            <input type="text" id="fbSenderId" placeholder="1234567890" class="s-input rounded-lg px-2.5 py-1.5 text-xs w-full">
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi Modal -->
+      <div class="flex flex-wrap items-center gap-2 pt-3 border-t s-divider">
+        <button id="saveFbConfigBtn" type="button" class="btn-primary rounded-lg px-4 py-2 text-xs font-semibold min-h-[38px]">Simpan &amp; Hubungkan</button>
+        <button id="reloadCloudBtn" type="button" class="btn-secondary rounded-lg px-3.5 py-2 text-xs font-medium min-h-[38px]">Muat Ulang dari Cloud</button>
+        <button id="resetFbConfigBtn" type="button" class="btn-secondary rounded-lg px-3 py-2 text-xs font-medium min-h-[38px]">Reset Config</button>
+      </div>
+
+      <!-- Hapus Data Slot di Cloud -->
+      <div class="pt-3 border-t s-divider flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs text-sec">Hapus data tersimpan di Cloud:</span>
+        <div class="flex items-center gap-2">
+          <button id="deleteCloudObatBtn" type="button" class="btn-danger rounded-lg px-3 py-1.5 text-xs font-semibold">Hapus Cloud Obat</button>
+          <button id="deleteCloudAlkesBtn" type="button" class="btn-danger rounded-lg px-3 py-1.5 text-xs font-semibold">Hapus Cloud Alkes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium badge-ok shadow-md noprint" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       APPLICATION SCRIPT (ES MODULE WITH FIREBASE v11.6.1)
+       ========================================================================= -->
+  <script type="module">
+    import { initializeApp, deleteApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. STATE & KONSTANTA
+    // =========================================================================
+    const $ = (id) => document.getElementById(id);
+    const STORAGE_FB_KEY = "mutuinap_fb_custom_config_v1";
+    const STORAGE_WS_KEY = "mutuinap_workspace_id_v1";
+    const STORAGE_CACHE_PREFIX = "mutuinap_local_cache_v1_";
+    const CHUNK_SIZE = 5; // 5 hari per dokumen Firestore (aman dari limit 1 MB)
+
+    const STATE = {
+      obat: null,   // { days, allOrd, removedDates: Set, cur, filename, seed, uploadedAt, synced }
+      alkes: null,  // { days, allOrd, removedDates: Set, cur, filename, seed, uploadedAt, synced }
+      active: "obat"
+    };
+
+    const CLOUD = {
+      app: null,
+      db: null,
+      auth: null,
+      user: null,
+      mode: "offline", // "canvas" | "custom" | "offline"
+      appId: typeof window.__app_id !== "undefined" ? window.__app_id : "default-app-id",
+      workspaceId: "mutuinap-rsud",
+      ready: false,
+      lastError: ""
+    };
+
+    let toastTimer = null;
+    let incTotalState = true;
+    let saveParamsTimer = null;
+
+    function activeData() { return STATE[STATE.active]; }
+    function activeLabel() { return STATE.active === "obat" ? "Obat" : "Alkes"; }
+    function activeOrd(st) {
+      if (!st || !st.allOrd) return [];
+      return st.allOrd.filter((d) => !st.removedDates.has(d));
+    }
+
+    function nk(s) { return String(s == null ? "" : s).trim(); }
+    function esc(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+    function p2(n) { return ("0" + n).slice(-2); }
+
+    function fdate(v) {
+      if (typeof v === "number") {
+        const d = window.XLSX.SSF.parse_date_code(v);
+        return d ? p2(d.d) + "/" + p2(d.m) + "/" + d.y : "";
+      }
+      if (v instanceof Date) {
+        return p2(v.getDate()) + "/" + p2(v.getMonth() + 1) + "/" + v.getFullYear();
+      }
+      const s = nk(v).split(" ")[0];
+      let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+      m = m ? m[3] + "/" + m[2] + "/" + m[1] : s;
+      const q = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(m);
+      return q ? p2(q[1]) + "/" + p2(q[2]) + "/" + q[3] : m;
+    }
+
+    function dkey(d) {
+      return d.split("/").reverse().map((x) => ("0" + x).slice(-2)).join("");
+    }
+
+    function rng(a) {
+      return function() {
+        a |= 0;
+        a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+
+    // =========================================================================
+    // 2. CLOUD STATUS UI & FIREBASE INITIALIZATION
+    // =========================================================================
+    function setCloudStatus(type, text) {
+      const badge = $("cloudStatusBadge");
+      const label = $("cloudStatusText");
+      badge.classList.remove("badge-ok", "badge-warn", "badge-neg", "badge-pri");
+      if (type === "ok") badge.classList.add("badge-ok");
+      else if (type === "sync") badge.classList.add("badge-pri");
+      else if (type === "err") badge.classList.add("badge-neg");
+      else badge.classList.add("badge-warn");
+      label.textContent = text;
+      updateModalStatus();
+    }
+
+    function updateModalStatus() {
+      const box = $("fbModalStatus");
+      if (!box) return;
+      const modeText = CLOUD.mode === "canvas"
+        ? "Firebase Canvas (Otomatis Aktif)"
+        : CLOUD.mode === "custom"
+          ? "Firebase Mandiri (Konfigurasi Sendiri)"
+          : "Mode Lokal (Offline)";
+      const errHtml = CLOUD.lastError
+        ? `<div style="color: var(--neg-ink);" class="font-medium mt-1">Catatan: ${esc(CLOUD.lastError)}</div>`
+        : "";
+      box.innerHTML =
+        `<div class="font-semibold text-ink">Status: ${modeText}</div>` +
+        `<div class="text-sec">Workspace ID aktif: <span class="font-mono font-semibold text-pri">${esc(CLOUD.workspaceId)}</span></div>` +
+        errHtml;
+    }
+
+    function sanitizeWsId(raw) {
+      const clean = nk(raw).replace(/[^a-zA-Z0-9_-]/g, "");
+      return clean || "mutuinap-rsud";
+    }
+
+    function getSavedCustomConfig() {
+      try {
+        const ws = localStorage.getItem(STORAGE_WS_KEY);
+        if (ws) CLOUD.workspaceId = sanitizeWsId(ws);
+        const raw = localStorage.getItem(STORAGE_FB_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getSlotDocRef(slot) {
+      const ws = CLOUD.workspaceId;
+      if (CLOUD.mode === "canvas") {
+        // Strict Canvas Path: /artifacts/{appId}/public/data/{collectionName}
+        return doc(CLOUD.db, "artifacts", CLOUD.appId, "public", "data", "mutuinap_meta", `${ws}__${slot}`);
+      }
+      return doc(CLOUD.db, "mutuinap_workspaces", ws, "slots", slot);
+    }
+
+    function getChunkDocRef(slot, chunkIndex) {
+      const ws = CLOUD.workspaceId;
+      if (CLOUD.mode === "canvas") {
+        return doc(CLOUD.db, "artifacts", CLOUD.appId, "public", "data", "mutuinap_chunks", `${ws}__${slot}__c${chunkIndex}`);
+      }
+      return doc(CLOUD.db, "mutuinap_workspaces", ws, "slots", slot, "chunks", `c${chunkIndex}`);
+    }
+
+    async function initFirebase() {
+      CLOUD.ready = false;
+      CLOUD.lastError = "";
+      setCloudStatus("sync", "Menghubungkan...");
+
+      // Bersihkan instance lama jika re-init
+      try {
+        const apps = getApps();
+        for (const a of apps) { await deleteApp(a); }
+      } catch (e) {}
+
+      const customCfg = getSavedCustomConfig();
+      let cfg = null;
+      let targetMode = "offline";
+
+      if (customCfg && customCfg.apiKey && customCfg.projectId) {
+        cfg = customCfg;
+        targetMode = "custom";
+      } else if (typeof window.__firebase_config !== "undefined" && window.__firebase_config) {
+        try {
+          cfg = JSON.parse(window.__firebase_config);
+          targetMode = "canvas";
+        } catch (e) {
+          cfg = null;
+        }
+      }
+
+      if (!cfg) {
+        CLOUD.mode = "offline";
+        setCloudStatus("warn", "Mode Lokal (Offline)");
+        loadAllFromLocalCache();
+        return;
+      }
+
+      try {
+        CLOUD.app = initializeApp(cfg);
+        CLOUD.db = getFirestore(CLOUD.app);
+        CLOUD.auth = getAuth(CLOUD.app);
+        CLOUD.mode = targetMode;
+
+        // Auth SEBELUM operasi Firestore
+        if (targetMode === "canvas" && typeof window.__initial_auth_token !== "undefined" && window.__initial_auth_token) {
+          const cred = await signInWithCustomToken(CLOUD.auth, window.__initial_auth_token);
+          CLOUD.user = cred.user;
+        } else {
+          try {
+            const cred = await signInAnonymously(CLOUD.auth);
+            CLOUD.user = cred.user;
+          } catch (authErr) {
+            if (targetMode === "canvas") throw authErr;
+            // Untuk Firebase mandiri, jika Anonymous Auth tidak diaktifkan, lanjutkan (bisa berhasil jika Rules terbuka)
+            CLOUD.user = null;
+          }
+        }
+
+        CLOUD.ready = true;
+        setCloudStatus("ok", "Tersimpan di Firebase");
+        await loadAllFromCloud(false);
+      } catch (err) {
+        CLOUD.mode = "offline";
+        CLOUD.ready = false;
+        CLOUD.lastError = err.message || "Gagal menghubungkan Firebase.";
+        setCloudStatus("err", "Koneksi Cloud Gagal");
+        loadAllFromLocalCache();
+      }
+    }
+
+    // =========================================================================
+    // 3. SIMPAN & MUAT DATA (FIRESTORE CHUNKS + CADANGAN LOKAL)
+    // =========================================================================
+    function saveSlotToLocalCache(slot) {
+      const st = STATE[slot];
+      if (!st) return;
+      try {
+        const payload = {
+          filename: st.filename,
+          uploadedAt: st.uploadedAt,
+          seed: st.seed,
+          cur: st.cur,
+          allOrd: st.allOrd,
+          removedDates: Array.from(st.removedDates),
+          params: getCurrentParams(),
+          days: st.days
+        };
+        localStorage.setItem(STORAGE_CACHE_PREFIX + CLOUD.workspaceId + "_" + slot, JSON.stringify(payload));
+      } catch (e) {
+        // Abaikan jika kuota localStorage penuh
+      }
+    }
+
+    function loadAllFromLocalCache() {
+      let loadedAny = false;
+      ["obat", "alkes"].forEach((slot) => {
+        try {
+          const raw = localStorage.getItem(STORAGE_CACHE_PREFIX + CLOUD.workspaceId + "_" + slot);
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          if (p && p.days && p.allOrd && p.allOrd.length) {
+            STATE[slot] = {
+              days: p.days,
+              allOrd: p.allOrd,
+              removedDates: new Set(p.removedDates || []),
+              cur: p.cur || p.allOrd[0],
+              filename: p.filename || "Data Lokal",
+              seed: p.seed || (Date.now() % 1000000),
+              uploadedAt: p.uploadedAt || "",
+              synced: false
+            };
+            if (p.params) applyParamsToUI(p.params);
+            loadedAny = true;
+          }
+        } catch (e) {}
+      });
+      if (loadedAny) {
+        updateSlotUI();
+        render();
+        chk();
+      }
+    }
+
+    function getCurrentParams() {
+      return {
+        n: +$("n").value || 20,
+        mn: +$("mn").value || 2,
+        mx: +$("mx").value || 8,
+        mode: $("mode").value || "rand"
+      };
+    }
+
+    function applyParamsToUI(params) {
+      if (!params) return;
+      if (params.n) $("n").value = params.n;
+      if (params.mn) $("mn").value = params.mn;
+      if (params.mx) $("mx").value = params.mx;
+      if (params.mode) $("mode").value = params.mode;
+    }
+
+    async function saveSlotToCloud(slot, includeChunks = true) {
+      saveSlotToLocalCache(slot);
+      const st = STATE[slot];
+      if (!st || !CLOUD.ready) return;
+      if (CLOUD.mode === "canvas" && !CLOUD.user) return;
+
+      setCloudStatus("sync", "Menyinkronkan...");
+      CLOUD.lastError = "";
+
+      try {
+        const allOrd = st.allOrd;
+        const chunkCount = Math.ceil(allOrd.length / CHUNK_SIZE);
+
+        if (includeChunks) {
+          for (let i = 0; i < chunkCount; i++) {
+            const sliceKeys = allOrd.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+            const chunkDays = {};
+            sliceKeys.forEach((d) => { chunkDays[d] = st.days[d]; });
+            await setDoc(getChunkDocRef(slot, i), {
+              index: i,
+              daysJson: JSON.stringify(chunkDays)
+            });
+          }
+        }
+
+        await setDoc(getSlotDocRef(slot), {
+          fileName: st.filename,
+          uploadedAt: st.uploadedAt,
+          params: getCurrentParams(),
+          seed: st.seed,
+          excludedDates: Array.from(st.removedDates),
+          dayKeys: allOrd,
+          chunkCount: chunkCount,
+          updatedAt: new Date().toISOString()
+        });
+
+        st.synced = true;
+        setCloudStatus("ok", "Tersimpan di Firebase");
+        updateSlotUI();
+      } catch (err) {
+        const msg = err.code === "permission-denied"
+          ? "Izin Firestore (Rules) belum mengizinkan tulis data."
+          : (err.message || "Gagal menyimpan ke Firebase.");
+        CLOUD.lastError = msg;
+        setCloudStatus("err", "Gagal Simpan Cloud");
+        showToast(msg, true);
+      }
+    }
+
+    async function loadSlotFromCloud(slot) {
+      if (!CLOUD.ready) return false;
+      if (CLOUD.mode === "canvas" && !CLOUD.user) return false;
+
+      const metaSnap = await getDoc(getSlotDocRef(slot));
+      if (!metaSnap.exists()) return false;
+
+      const meta = metaSnap.data();
+      const chunkCount = meta.chunkCount || 0;
+      const days = Object.create(null);
+
+      for (let i = 0; i < chunkCount; i++) {
+        const cSnap = await getDoc(getChunkDocRef(slot, i));
+        if (cSnap.exists()) {
+          const parsed = JSON.parse(cSnap.data().daysJson || "{}");
+          Object.keys(parsed).forEach((d) => { days[d] = parsed[d]; });
+        }
+      }
+
+      const allOrd = Array.isArray(meta.dayKeys) && meta.dayKeys.length
+        ? meta.dayKeys
+        : Object.keys(days).sort((a, b) => dkey(a) < dkey(b) ? -1 : 1);
+
+      if (!allOrd.length) return false;
+
+      const removedSet = new Set(meta.excludedDates || []);
+      const validOrd = allOrd.filter((d) => !removedSet.has(d));
+
+      STATE[slot] = {
+        days: days,
+        allOrd: allOrd,
+        removedDates: removedSet,
+        cur: validOrd.length ? validOrd[0] : "",
+        filename: meta.fileName || "Data Cloud",
+        seed: meta.seed || (Date.now() % 1000000),
+        uploadedAt: meta.uploadedAt || "",
+        synced: true
+      };
+
+      if (meta.params && STATE.active === slot) {
+        applyParamsToUI(meta.params);
+      }
+      saveSlotToLocalCache(slot);
+      return true;
+    }
+
+    async function loadAllFromCloud(showNotif = true) {
+      if (!CLOUD.ready) {
+        if (showNotif) showToast("Firebase belum terhubung.", true);
+        return;
+      }
+      setCloudStatus("sync", "Memuat dari Cloud...");
+      CLOUD.lastError = "";
+      try {
+        const [okObat, okAlkes] = await Promise.all([
+          loadSlotFromCloud("obat"),
+          loadSlotFromCloud("alkes")
+        ]);
+        if (!okObat && okAlkes) STATE.active = "alkes";
+        setCloudStatus("ok", "Tersimpan di Firebase");
+        updateSlotUI();
+        render();
+        chk();
+        if (showNotif) {
+          if (okObat || okAlkes) showToast("Data berhasil dimuat dari Firebase.", false);
+          else showToast("Belum ada data tersimpan di Workspace ini.", false);
+        }
+      } catch (err) {
+        const msg = err.code === "permission-denied"
+          ? "Izin Firestore (Rules) belum mengizinkan baca data."
+          : (err.message || "Gagal memuat data dari Firebase.");
+        CLOUD.lastError = msg;
+        setCloudStatus("err", "Gagal Muat Cloud");
+        if (showNotif) showToast(msg, true);
+        loadAllFromLocalCache();
+      }
+    }
+
+    async function deleteSlotFromCloud(slot) {
+      const lbl = slot === "obat" ? "Obat" : "Alkes";
+      STATE[slot] = null;
+      try { localStorage.removeItem(STORAGE_CACHE_PREFIX + CLOUD.workspaceId + "_" + slot); } catch (e) {}
+
+      if (CLOUD.ready && (CLOUD.mode !== "canvas" || CLOUD.user)) {
+        setCloudStatus("sync", "Menghapus...");
+        try {
+          const metaSnap = await getDoc(getSlotDocRef(slot));
+          if (metaSnap.exists()) {
+            const count = metaSnap.data().chunkCount || 0;
+            for (let i = 0; i < count; i++) {
+              await deleteDoc(getChunkDocRef(slot, i));
+            }
+            await deleteDoc(getSlotDocRef(slot));
+          }
+          setCloudStatus("ok", "Tersimpan di Firebase");
+          showToast("Data Cloud " + lbl + " berhasil dihapus.", false);
+        } catch (err) {
+          setCloudStatus("err", "Gagal Hapus Cloud");
+          showToast("Gagal menghapus dari Cloud: " + err.message, true);
+        }
+      } else {
+        showToast("Data lokal " + lbl + " telah dihapus.", false);
+      }
+      updateSlotUI();
+      render();
+      chk();
+    }
+
+    function scheduleMetadataSync() {
+      const st = activeData();
+      if (!st) return;
+      saveSlotToLocalCache(STATE.active);
+      clearTimeout(saveParamsTimer);
+      saveParamsTimer = setTimeout(() => {
+        saveSlotToCloud(STATE.active, false);
+      }, 600);
+    }
+
+    // =========================================================================
+    // 4. PARSING EXCEL & ALGORITMA SAMPLING (100% IDENTIK DENGAN KODE ASLI)
+    // =========================================================================
+    function parse(a) {
+      let h = -1, c = {}, i, r;
+      for (i = 0; i < Math.min(a.length, 30); i++) {
+        const t = (a[i] || []).map((x) => nk(x).toLowerCase());
+        if (t.indexOf("no rm") > -1 && t.indexOf("status") > -1) {
+          h = i;
+          c = {
+            nm: t.indexOf("nama pasien"),
+            rm: t.indexOf("no rm"),
+            d: t.indexOf("tgl resep"),
+            dr: t.indexOf("nama dokter"),
+            s: t.indexOf("status"),
+            it: t.indexOf("item tidak sesuai")
+          };
+          break;
+        }
+      }
+      if (h < 0 || c.d < 0) return null;
+
+      const D = Object.create(null);
+      for (i = h + 1; i < a.length; i++) {
+        r = a[i] || [];
+        const rm = nk(r[c.rm]), d = fdate(r[c.d]);
+        if (!rm || !/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(d)) continue;
+        const day = D[d] || (D[d] = { rx: Object.create(null), order: [], n: 0, ls: "", cb: "" });
+        // Nama pasien HANYA dipakai untuk mengelompokkan lembar resep, tidak pernah disimpan/ditampilkan
+        const sg = rm + "|" + nk(r[c.nm]);
+        if (sg !== day.ls) {
+          day.ls = sg;
+          day.cb = "b" + (++day.n);
+        }
+        const no = day.cb;
+        let x = day.rx[no];
+        if (!x) {
+          x = day.rx[no] = { rm: rm, dr: nk(r[c.dr]), it: [], bad: [], ss: [] };
+          day.order.push(no);
+        }
+        const nm = nk(r[c.it]), ok = nk(r[c.s]).toUpperCase() === "SESUAI";
+        x.it.push(nm);
+        x.ss.push(ok);
+        if (!ok) x.bad.push(nm);
+      }
+      // Bersihkan field sementara `ls` agar nama pasien tidak pernah tersisa di objek
+      Object.keys(D).forEach((k) => { delete D[k].ls; });
+      return D;
+    }
+
+    function calc(st, d, idx) {
+      const mn = +$("mn").value || 1;
+      const mx = +$("mx").value || 99;
+      const day = st.days[d];
+      const P = Object.create(null), PA = Object.create(null), pl = [], po = [], pts = Object.create(null);
+      let nrx = 0, okrx = 0, bad = [];
+
+      day.order.forEach((no) => {
+        const x = day.rx[no];
+        pts[x.rm] = 1;
+        nrx++;
+        let q = PA[x.rm];
+        if (!q) {
+          q = PA[x.rm] = { rm: x.rm, all: 0, ok: 0 };
+          pl.push(q);
+        }
+        q.all++;
+        if (x.bad.length) {
+          bad.push(x);
+          return;
+        }
+        okrx++;
+        q.ok++;
+        if (x.it.length < mn || x.it.length > mx) return;
+        let p = P[x.rm];
+        if (!p) {
+          p = P[x.rm] = { rm: x.rm, rx: 0, n: 0, it: [], q: q, l: [] };
+          po.push(p);
+        }
+        p.rx++;
+        p.n += x.it.length;
+        p.it = p.it.concat(x.it);
+        p.l.push(x);
+      });
+
+      const n = +$("n").value || 20;
+      let s = po.slice();
+      const rand = $("mode").value === "rand";
+      let r;
+      if (rand) {
+        r = rng(st.seed + idx * 7919);
+        for (let i = s.length - 1; i > 0; i--) {
+          const j = Math.floor(r() * (i + 1)), t = s[i];
+          s[i] = s[j];
+          s[j] = t;
+        }
+      }
+      s = s.slice(0, n);
+      if (rand) {
+        s.sort((a, b) => a.rm.localeCompare(b.rm, undefined, { numeric: true }));
+      }
+      pl.sort((a, b) => a.rm.localeCompare(b.rm, undefined, { numeric: true }));
+
+      const rows = [];
+      s.forEach((p) => {
+        const x = rand ? p.l[Math.floor(r() * p.l.length)] : p.l[0];
+        rows.push({ rm: p.rm, n: x.it.length, ok: x.it.length - x.bad.length, it: x.it });
+      });
+
+      let tot = 0;
+      rows.forEach((w) => { tot += w.n; });
+
+      return {
+        d: d, nrx: nrx, okrx: okrx, npt: Object.keys(pts).length,
+        pool: po.length, s: s, tot: tot, bad: bad, pl: pl, rows: rows
+      };
+    }
+
+    // =========================================================================
+    // 5. LOAD FILE EXCEL & MANAJEMEN SLOT
+    // =========================================================================
+    function showError(msg) {
+      $("errText").textContent = msg;
+      $("errBox").classList.remove("hidden");
+    }
+
+    function clearError() {
+      $("errBox").classList.add("hidden");
+      $("errText").textContent = "";
+    }
+
+    function updateSlotUI() {
+      ["obat", "alkes"].forEach((k) => {
+        const st = STATE[k];
+        const isAct = STATE.active === k;
+        const slotEl = $("slot-" + k);
+        const badgeEl = $("badge-" + k);
+        const cloudEl = $("cloud-" + k);
+        const statusEl = $("status-" + k);
+        const lblEl = $("lbl-" + k);
+
+        slotEl.classList.toggle("is-active", isAct);
+        badgeEl.classList.toggle("hidden", !isAct);
+
+        if (st && st.allOrd.length) {
+          const ord = activeOrd(st);
+          const countText = st.removedDates.size > 0
+            ? `${ord.length}/${st.allOrd.length} hari aktif`
+            : `${ord.length} hari`;
+          statusEl.innerHTML = `<span class="font-medium text-ink">${esc(st.filename)}</span> <span class="text-pri font-semibold tnum">&middot; ${countText}</span>`;
+          lblEl.textContent = "Ganti file";
+          cloudEl.classList.toggle("hidden", !st.synced);
+        } else {
+          statusEl.textContent = "Klik tombol Pilih File atau tarik Excel ke sini";
+          lblEl.textContent = "Pilih File";
+          cloudEl.classList.add("hidden");
+        }
+
+        lblEl.classList.toggle("btn-primary", isAct);
+        lblEl.classList.toggle("btn-secondary", !isAct);
+      });
+
+      const curSt = activeData();
+      const curOrd = activeOrd(curSt);
+      const lbl = activeLabel();
+      $("headerSourceBadge").textContent = lbl;
+      $("sidebarSourceBadge").textContent = lbl;
+      $("rmSourceBadge").textContent = lbl;
+
+      if (curSt && curSt.allOrd.length) {
+        $("headerFileMeta").textContent = `${curSt.filename} \u00B7 ${curOrd.length} hari aktif`;
+        $("headerFileMeta").classList.remove("hidden");
+        $("topCopyBtn").disabled = curOrd.length === 0;
+        $("topPrintBtn").disabled = curOrd.length === 0;
+      } else {
+        $("headerFileMeta").classList.add("hidden");
+        $("topCopyBtn").disabled = true;
+        $("topPrintBtn").disabled = true;
+      }
+    }
+
+    function switchSource(slot) {
+      if (STATE.active === slot) return;
+      STATE.active = slot;
+      clearError();
+      updateSlotUI();
+      render();
+      chk();
+    }
+
+    function loadExcelFile(file, slot, inputEl) {
+      clearError();
+      if (typeof window.XLSX === "undefined") {
+        showError("Library pembaca Excel (SheetJS) belum siap. Periksa koneksi internet lalu muat ulang halaman.");
+        if (inputEl) inputEl.value = "";
+        return;
+      }
+      $("loadingText").textContent = `Memproses ${file.name}...`;
+      $("loadingBox").classList.remove("hidden");
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const wb = window.XLSX.read(new Uint8Array(e.target.result), { type: "array" });
+          let D = null;
+          const nm = wb.SheetNames.slice();
+          nm.sort((a, b) => (/worksheet/i.test(b) ? 1 : 0) - (/worksheet/i.test(a) ? 1 : 0));
+          for (let i = 0; i < nm.length && !D; i++) {
+            D = parse(window.XLSX.utils.sheet_to_json(wb.Sheets[nm[i]], { header: 1, defval: null, raw: true }));
+          }
+          $("loadingBox").classList.add("hidden");
+          if (inputEl) inputEl.value = "";
+
+          if (!D || !Object.keys(D).length) {
+            showError(`Kolom NO RM, TGL RESEP, dan STATUS tidak ditemukan pada file "${file.name}".`);
+            return;
+          }
+
+          const ord = Object.keys(D).sort((a, b) => dkey(a) < dkey(b) ? -1 : 1);
+          STATE[slot] = {
+            days: D,
+            allOrd: ord,
+            removedDates: new Set(),
+            cur: ord[0],
+            filename: file.name,
+            seed: Date.now() % 1000000,
+            uploadedAt: new Date().toISOString(),
+            synced: false
+          };
+          STATE.active = slot;
+          updateSlotUI();
+          render();
+          chk();
+          showToast(`Laporan ${slot === "obat" ? "Obat" : "Alkes"} dimuat (${ord.length} hari).`, false);
+
+          // Simpan otomatis ke Firebase Firestore
+          await saveSlotToCloud(slot, true);
+        } catch (x) {
+          $("loadingBox").classList.add("hidden");
+          if (inputEl) inputEl.value = "";
+          showError("Gagal memproses file Excel: " + x.message);
+        }
+      };
+      reader.onerror = () => {
+        $("loadingBox").classList.add("hidden");
+        if (inputEl) inputEl.value = "";
+        showError("Gagal membaca file dari perangkat.");
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function removeDate(d) {
+      const st = activeData();
+      if (!st || !st.days[d]) return;
+      st.removedDates.add(d);
+      const ord = activeOrd(st);
+      if (st.cur === d) st.cur = ord.length ? ord[0] : "";
+      updateSlotUI();
+      render();
+      chk();
+      scheduleMetadataSync();
+      showToast(`Tanggal ${d} dihapus dari perhitungan aktif.`, false);
+    }
+
+    function restoreDate(d) {
+      const st = activeData();
+      if (!st) return;
+      st.removedDates.delete(d);
+      const ord = activeOrd(st);
+      if (!st.cur && ord.length) st.cur = d;
+      updateSlotUI();
+      render();
+      chk();
+      scheduleMetadataSync();
+      showToast(`Tanggal ${d} dipulihkan.`, false);
+    }
+
+    function restoreAllDates() {
+      const st = activeData();
+      if (!st) return;
+      st.removedDates.clear();
+      if (!st.cur && st.allOrd.length) st.cur = st.allOrd[0];
+      updateSlotUI();
+      render();
+      chk();
+      scheduleMetadataSync();
+      showToast("Semua tanggal berhasil dipulihkan.", false);
+    }
+
+    // =========================================================================
+    // 6. RENDER UI (URUTAN: PILIHAN TANGGAL -> SAMPEL -> REKAP -> RM -> PASIEN -> KELUAR)
+    // =========================================================================
+    function pctNum(a, b) { return b ? Math.round(a / b * 1000) / 10 : 0; }
+    function pctStr(a, b) { return b ? pctNum(a, b).toString().replace(".", ",") + "%" : "-"; }
+
+    function render() {
+      const st = activeData();
+      const lbl = activeLabel();
+
+      if (!st || !st.allOrd.length) {
+        $("daysWrap").classList.add("hidden");
+        $("navBadBadge").classList.add("hidden");
+        $("outRekap").innerHTML = "";
+        $("outDetail").innerHTML = "";
+        window.__A = null;
+        window.__C = null;
+
+        $("outSampel").innerHTML =
+          `<section id="sec-sampel" class="s-card rounded-xl p-5 space-y-3" aria-label="Ringkasan dan sampel">` +
+            `<div class="flex items-center gap-2">` +
+              `<h2 class="text-sm sm:text-base font-semibold text-ink">Ringkasan &amp; Sampel</h2>` +
+              `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full badge-pri">${lbl}</span>` +
+            `</div>` +
+            `<p class="text-xs sm:text-sm text-mute">Belum ada file Excel pada slot <strong>Laporan ${lbl}</strong>. Klik tombol <strong>Pilih File</strong> di atas untuk mengunggah laporan Excel.</p>` +
+            `<div class="s-subtle rounded-lg px-3.5 py-2.5 text-xs text-sec space-y-1.5">` +
+              `<div class="font-semibold text-ink">Kolom Excel yang dideteksi otomatis (prioritas sheet <em>Worksheet</em>):</div>` +
+              `<div class="flex flex-wrap gap-1.5">` +
+                `<span class="px-2 py-0.5 rounded border s-divider font-mono text-[11px]" style="background:var(--surface)">NO RM</span>` +
+                `<span class="px-2 py-0.5 rounded border s-divider font-mono text-[11px]" style="background:var(--surface)">TGL RESEP</span>` +
+                `<span class="px-2 py-0.5 rounded border s-divider font-mono text-[11px]" style="background:var(--surface)">STATUS</span>` +
+                `<span class="px-2 py-0.5 rounded border s-divider font-mono text-[11px]" style="background:var(--surface)">ITEM TIDAK SESUAI</span>` +
+                `<span class="px-2 py-0.5 rounded border s-divider font-mono text-[11px]" style="background:var(--surface)">NAMA DOKTER</span>` +
+                `<span class="px-2 py-0.5 rounded border s-divider font-mono text-[11px]" style="background:var(--surface)">NAMA PASIEN</span>` +
+              `</div>` +
+            `</div>` +
+          `</section>`;
+        return;
+      }
+
+      const ord = activeOrd(st);
+      const removedList = st.allOrd.filter((d) => st.removedDates.has(d));
+
+      // Pilihan Tanggal
+      $("daysWrap").classList.remove("hidden");
+      $("daysCount").textContent = `${ord.length} hari aktif (${lbl})`;
+      $("days").innerHTML = ord.map((d) => {
+        const isCur = d === st.cur;
+        return `<div class="day-chip-wrap${isCur ? ' is-active' : ''}">` +
+          `<button type="button" class="day-chip-btn tnum" data-d="${d}" aria-pressed="${isCur}">${d}</button>` +
+          `<button type="button" class="day-del-btn" data-del-d="${d}" aria-label="Hapus tanggal ${d}" title="Hapus tanggal ${d}">&times;</button>` +
+        `</div>`;
+      }).join("");
+
+      if (removedList.length > 0) {
+        $("removedBar").classList.remove("hidden");
+        $("removedBar").innerHTML =
+          `<div class="flex flex-wrap items-center gap-1.5">` +
+            `<span class="font-semibold text-sec tnum">${removedList.length} tanggal dihapus:</span>` +
+            removedList.map((d) => `<button type="button" class="copy-chip rounded px-2 py-0.5 text-[11px] font-medium tnum" data-restore-d="${d}" title="Pulihkan ${d}">+ ${d}</button>`).join("") +
+          `</div>` +
+          `<button type="button" id="restoreAllBtn" class="btn-tint rounded-lg px-2.5 py-1 text-xs font-semibold shrink-0">Pulihkan semua</button>`;
+      } else {
+        $("removedBar").classList.add("hidden");
+        $("removedBar").innerHTML = "";
+      }
+
+      if (!ord.length) {
+        $("navBadBadge").classList.add("hidden");
+        $("outRekap").innerHTML = "";
+        $("outDetail").innerHTML = "";
+        window.__A = null;
+        window.__C = null;
+        $("outSampel").innerHTML =
+          `<section id="sec-sampel" class="s-card rounded-xl p-6 text-center space-y-3">` +
+            `<div class="text-sm sm:text-base font-semibold text-ink">Semua tanggal pada Laporan ${lbl} telah dihapus</div>` +
+            `<p class="text-xs sm:text-sm text-mute max-w-md mx-auto">Pulihkan tanggal tertentu di atas atau pulihkan semua tanggal sekaligus.</p>` +
+            `<div><button type="button" id="restoreAllEmptyBtn" class="btn-primary rounded-lg px-4 py-2 text-xs font-semibold min-h-[38px]">Pulihkan semua tanggal</button></div>` +
+          `</section>`;
+        return;
+      }
+
+      const A = ord.map((d, i) => calc(st, d, i));
+      let curIdx = ord.indexOf(st.cur);
+      if (curIdx < 0) { st.cur = ord[0]; curIdx = 0; }
+      const C = A[curIdx];
+      const targetN = +$("n").value || 20;
+      const sm = (fn) => A.reduce((t, a) => t + fn(a), 0);
+
+      $("navBadBadge").textContent = C.bad.length;
+      $("navBadBadge").classList.remove("hidden");
+
+      // 3. RINGKASAN & SAMPEL (#sec-sampel)
+      const okPctVal = pctNum(C.okrx, C.nrx);
+      let samH = `<section id="sec-sampel" class="space-y-4" aria-label="Ringkasan dan sampel tanggal ${C.d}">`;
+
+      samH += `<div class="grid grid-cols-1 md:grid-cols-3 gap-4">` +
+        `<div class="s-card rounded-xl p-4 sm:p-5">` +
+          `<div class="text-xs font-semibold uppercase tracking-wider text-mute">Sampel Pasien &amp; Lembar</div>` +
+          `<div class="mt-2 flex items-baseline gap-2"><span class="text-3xl font-bold tracking-tight text-ink tnum">${C.s.length}</span><span class="text-xs font-medium text-sec">lembar resep</span></div>` +
+          `<div class="mt-2 text-xs text-mute tnum">${C.s.length} pasien unik &bull; target ${targetN}/hari</div>` +
+        `</div>` +
+        `<div class="s-card rounded-xl p-4 sm:p-5">` +
+          `<div class="text-xs font-semibold uppercase tracking-wider text-mute">Item Sesuai Fornas di Sampel</div>` +
+          `<div class="mt-2 flex items-baseline gap-2"><span class="text-3xl font-bold tracking-tight text-ink tnum">${C.tot}</span><span class="text-xs font-medium text-sec">item</span></div>` +
+          `<div class="mt-2 text-xs text-mute tnum">dari ${C.rows.length} lembar sampel (${lbl})</div>` +
+        `</div>` +
+        `<div class="s-card rounded-xl p-4 sm:p-5">` +
+          `<div class="text-xs font-semibold uppercase tracking-wider text-mute">Resep Sesuai Penuh</div>` +
+          `<div class="mt-2 flex items-baseline gap-2"><span class="text-3xl font-bold tracking-tight text-ink tnum">${pctStr(C.okrx, C.nrx)}</span></div>` +
+          `<div class="mt-2.5 h-1.5 w-full rounded-full overflow-hidden" style="background-color: var(--subtle);"><div class="h-full rounded-full transition-all duration-300" style="width: ${okPctVal}%; background-color: var(--pri);"></div></div>` +
+          `<div class="mt-2 text-xs text-mute tnum">${C.okrx} dari ${C.nrx} resep sesuai penuh</div>` +
+        `</div>` +
+      `</div>`;
+
+      samH += `<div class="s-card rounded-xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x s-divider">` +
+        `<div class="px-4 py-3"><div class="text-xs text-mute">Jumlah Lembar Resep Hari Ini</div><div class="text-lg font-bold text-ink tnum mt-0.5">${C.nrx}</div><div class="text-[11px] text-mute">pasien 2 lembar dihitung 2</div></div>` +
+        `<div class="px-4 py-3"><div class="text-xs text-mute">Jumlah Pasien Hari Ini</div><div class="text-lg font-bold text-ink tnum mt-0.5">${C.npt}</div><div class="text-[11px] text-mute">semua resep</div></div>` +
+        `<div class="px-4 py-3"><div class="text-xs text-mute">Lembar Kandidat</div><div class="text-lg font-bold text-ink tnum mt-0.5">${C.pool}</div><div class="text-[11px] text-mute">1/pasien, lolos filter</div></div>` +
+        `<div class="px-4 py-3"><div class="text-xs text-mute">Target Sampel</div><div class="text-lg font-bold text-pri tnum mt-0.5">${targetN}</div><div class="text-[11px] text-mute">lembar per hari</div></div>` +
+      `</div>`;
+
+      if (C.s.length < targetN) {
+        samH += `<div class="badge-warn rounded-xl px-4 py-3 text-xs sm:text-sm flex items-start gap-2.5">` +
+          `<svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>` +
+          `<span>Hanya <strong>${C.pool}</strong> lembar yang memenuhi syarat pada <strong>${C.d}</strong>, jadi sampel kurang dari target (${targetN}).</span>` +
+        `</div>`;
+      }
+
+      samH += `<div class="s-card rounded-xl overflow-hidden">` +
+        `<div class="px-4 sm:px-5 py-3.5 border-b s-divider flex items-center justify-between gap-3">` +
+          `<h2 class="text-sm sm:text-base font-semibold text-ink">Sampel Lembar Resep (${lbl}) &middot; ${C.d}</h2>` +
+        `</div>` +
+        `<div class="table-wrap"><table class="s-table"><thead><tr>` +
+          `<th class="l">No</th>` +
+          `<th class="l">No. RM <button type="button" class="btn-secondary cc rounded px-1.5 py-0.5 text-[11px] font-medium normal-case tracking-normal ml-1.5" data-c="0">Salin</button></th>` +
+          `<th>Jumlah obat dalam 1 resep <button type="button" class="btn-secondary cc rounded px-1.5 py-0.5 text-[11px] font-medium normal-case tracking-normal ml-1.5" data-c="1">Salin</button></th>` +
+          `<th>Jumlah obat sesuai Fornas <button type="button" class="btn-secondary cc rounded px-1.5 py-0.5 text-[11px] font-medium normal-case tracking-normal ml-1.5" data-c="2">Salin</button></th>` +
+          `<th class="l">Daftar item</th>` +
+        `</tr></thead><tbody>` +
+        (C.rows.length ? C.rows.map((p, i) =>
+          `<tr>` +
+            `<td class="l text-mute">${i + 1}</td>` +
+            `<td class="l font-semibold text-ink">${esc(p.rm)}</td>` +
+            `<td>${p.n}</td>` +
+            `<td class="font-semibold" style="color: var(--ok-ink);">${p.ok}</td>` +
+            `<td class="l text-xs text-sec min-w-[240px]">${esc(p.it.join("; "))}</td>` +
+          `</tr>`
+        ).join("") : `<tr><td colspan="5" class="l text-center py-6 text-mute">Tidak ada lembar resep yang memenuhi syarat pada tanggal ini.</td></tr>`) +
+        `</tbody><tfoot><tr><td colspan="2" class="l">Total</td><td>${C.tot}</td><td>${C.tot}</td><td></td></tr></tfoot></table></div>` +
+        `<div class="px-4 sm:px-5 py-3 border-t s-divider flex flex-wrap items-center gap-2 noprint" style="background-color: var(--subtle);">` +
+          `<button type="button" id="c1" class="btn-primary rounded-lg px-3.5 py-1.5 text-xs font-semibold min-h-[36px]">Salin 3 kolom hari ini</button>` +
+          `<button type="button" id="c2" class="btn-secondary rounded-lg px-3.5 py-1.5 text-xs font-medium min-h-[36px]">Salin semua hari (+ tanggal)</button>` +
+          `<button type="button" id="pr" class="btn-secondary rounded-lg px-3.5 py-1.5 text-xs font-medium min-h-[36px]">Cetak</button>` +
+        `</div></div></section>`;
+
+      $("outSampel").innerHTML = samH;
+
+      // 4. REKAP SEMUA HARI (#sec-rekap)
+      let rekH = `<section id="sec-rekap" class="s-card rounded-xl overflow-hidden" aria-label="Rekap semua hari">` +
+        `<div class="px-4 sm:px-5 py-3.5 border-b s-divider flex flex-col lg:flex-row lg:items-center justify-between gap-3">` +
+          `<div>` +
+            `<div class="flex items-center gap-2 flex-wrap">` +
+              `<h2 class="text-sm sm:text-base font-semibold text-ink">Rekap Semua Hari</h2>` +
+              `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full badge-pri">${lbl}</span>` +
+            `</div>` +
+            `<p class="text-xs text-mute mt-0.5 noprint">Klik baris tanggal untuk memilih tanggal aktif, atau klik &times; untuk menghapus tanggal.</p>` +
+          `</div>` +
+          `<div class="flex flex-wrap items-center gap-2.5 noprint">` +
+            `<label class="inline-flex items-center gap-1.5 text-xs font-medium text-sec cursor-pointer select-none">` +
+              `<input type="checkbox" id="incTotalRow" class="rounded cursor-pointer"${incTotalState ? ' checked' : ''}>` +
+              `<span>Sertakan Total</span>` +
+            `</label>` +
+            `<button type="button" id="cpRekapH" class="btn-primary rounded-lg px-3 py-1.5 text-xs font-semibold min-h-[34px]">Salin ke Samping (Lengkap)</button>` +
+            `<button type="button" id="cpRekapV" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium min-h-[34px]">Salin Vertikal</button>` +
+          `</div></div>` +
+        `<div class="px-4 sm:px-5 py-2.5 border-b s-divider flex flex-wrap items-center gap-1.5 noprint" style="background-color: var(--subtle);">` +
+          `<span class="text-[11px] font-semibold text-sec mr-1">Salin 1 baris ke samping:</span>` +
+          `<button type="button" class="copy-chip rounded-md px-2 py-1 text-[11px] font-medium" data-row="tgl">Tanggal</button>` +
+          `<button type="button" class="copy-chip rounded-md px-2 py-1 text-[11px] font-medium" data-row="npt">Pasien</button>` +
+          `<button type="button" class="copy-chip rounded-md px-2 py-1 text-[11px] font-medium" data-row="nrx">Resep</button>` +
+          `<button type="button" class="copy-chip rounded-md px-2 py-1 text-[11px] font-medium" data-row="okrx">Sesuai Penuh</button>` +
+          `<button type="button" class="copy-chip rounded-md px-2 py-1 text-[11px] font-medium" data-row="pct">% Sesuai</button>` +
+          `<button type="button" class="copy-chip rounded-md px-2 py-1 text-[11px] font-medium" data-row="pool">Kandidat</button>` +
+          `<button type="button" class="copy-chip rounded-md px-2 py-1 text-[11px] font-medium" data-row="s">Sampel</button>` +
+          `<button type="button" class="copy-chip rounded-md px-2 py-1 text-[11px] font-medium" data-row="tot">Item Sampel</button>` +
+        `</div>` +
+        `<div class="table-wrap"><table class="s-table"><thead><tr>` +
+          `<th class="l">Tanggal</th><th>Jumlah pasien</th><th>Jumlah resep</th><th>Resep sesuai penuh</th><th>% sesuai</th><th>Lembar kandidat</th><th>Sampel</th><th>Item di sampel</th><th class="noprint" style="text-align:center;">Aksi</th>` +
+        `</tr></thead><tbody>` +
+        A.map((a) => {
+          const isCur = a.d === st.cur;
+          return `<tr class="rekap-row" data-d-jump="${a.d}" style="${isCur ? 'background-color: var(--pri-soft);' : ''}">` +
+            `<td class="l font-semibold text-ink">${a.d}</td>` +
+            `<td class="font-semibold">${a.npt}</td>` +
+            `<td>${a.nrx}</td>` +
+            `<td>${a.okrx}</td>` +
+            `<td>${pctStr(a.okrx, a.nrx)}</td>` +
+            `<td>${a.pool}</td>` +
+            `<td class="font-semibold text-pri">${a.s.length}</td>` +
+            `<td>${a.tot}</td>` +
+            `<td class="noprint" style="text-align:center;"><button type="button" class="row-del-btn" data-del-d="${a.d}" aria-label="Hapus tanggal ${a.d}" title="Hapus tanggal ${a.d}">&times;</button></td>` +
+          `</tr>`;
+        }).join("") +
+        `</tbody><tfoot><tr>` +
+          `<td class="l">Total</td>` +
+          `<td>${sm((a) => a.npt)}</td>` +
+          `<td>${sm((a) => a.nrx)}</td>` +
+          `<td>${sm((a) => a.okrx)}</td>` +
+          `<td>${pctStr(sm((a) => a.okrx), sm((a) => a.nrx))}</td>` +
+          `<td>${sm((a) => a.pool)}</td>` +
+          `<td>${sm((a) => a.s.length)}</td>` +
+          `<td>${sm((a) => a.tot)}</td>` +
+          `<td class="noprint"></td>` +
+        `</tr></tfoot></table></div>` +
+        `<div class="px-4 sm:px-5 py-2.5 border-t s-divider text-xs text-mute">Jumlah pasien dihitung per hari. Pasien yang datang di beberapa hari terhitung di tiap harinya.</div>` +
+      `</section>`;
+
+      $("outRekap").innerHTML = rekH;
+
+      // 6 & 7. REKAP PER PASIEN (#sec-pasien) & RESEP DIKELUARKAN (#sec-keluar)
+      const detH =
+        `<section id="sec-pasien" class="s-card rounded-xl overflow-hidden" aria-label="Rekap per pasien">` +
+          `<div class="px-4 sm:px-5 py-3.5 border-b s-divider flex flex-wrap items-center justify-between gap-2">` +
+            `<h2 class="text-sm sm:text-base font-semibold text-ink">Rekap per Pasien &middot; ${C.d}</h2>` +
+            `<span class="text-xs font-medium text-mute tnum">${C.pl.length} pasien, ${C.nrx} resep</span>` +
+          `</div>` +
+          `<div class="table-wrap table-scroll"><table class="s-table"><thead><tr><th class="l">No. RM</th><th>Jumlah resep</th><th>Resep sesuai</th><th>Resep tidak sesuai</th></tr></thead><tbody>` +
+          C.pl.map((q) => {
+            const non = q.all - q.ok;
+            return `<tr><td class="l font-semibold text-ink">${esc(q.rm)}</td><td class="font-semibold">${q.all}</td><td style="color: var(--ok-ink);">${q.ok}</td><td style="${non ? 'color: var(--neg-ink); font-weight: 600;' : 'color: var(--ink-mute);'}">${non}</td></tr>`;
+          }).join("") +
+          `</tbody></table></div></section>` +
+
+        `<section id="sec-keluar" class="s-card rounded-xl overflow-hidden" aria-label="Resep dikeluarkan">` +
+          `<div class="px-4 sm:px-5 py-3.5 border-b s-divider flex flex-wrap items-center justify-between gap-2">` +
+            `<h2 class="text-sm sm:text-base font-semibold text-ink">Resep Dikeluarkan &middot; ${C.d}</h2>` +
+            `<span class="px-2 py-0.5 rounded-full text-xs font-semibold badge-neg tnum">${C.bad.length} resep</span>` +
+          `</div>` +
+          `<div class="table-wrap table-scroll"><table class="s-table"><thead><tr><th class="l">No. RM</th><th class="l">Dokter</th><th class="l">Item tidak sesuai</th></tr></thead><tbody>` +
+          (C.bad.length ? C.bad.map((x) =>
+            `<tr><td class="l font-semibold text-ink">${esc(x.rm)}</td><td class="l">${esc(x.dr)}</td><td class="l text-xs" style="color: var(--neg-ink);">${esc(x.bad.join("; "))}</td></tr>`
+          ).join("") : `<tr><td colspan="3" class="l text-center py-5 text-mute">Tidak ada resep yang dikeluarkan pada tanggal ini.</td></tr>`) +
+          `</tbody></table></div></section>`;
+
+      $("outDetail").innerHTML = detH;
+
+      window.__A = A;
+      window.__C = C;
+    }
+
+    // =========================================================================
+    // 7. CLIPBOARD & PENCARIAN RM
+    // =========================================================================
+    function showToast(msg, isError) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden", "badge-ok", "badge-neg");
+      t.classList.add(isError ? "badge-neg" : "badge-ok");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.classList.add("hidden"); }, 3400);
+    }
+
+    function tsv(list) {
+      const o = ["Tanggal\tNo RM\tJumlah obat dalam 1 resep\tJumlah obat sesuai Fornas"];
+      list.forEach((a) => {
+        a.rows.forEach((p) => { o.push([a.d, p.rm, p.n, p.ok].join("\t")); });
+      });
+      return o.join("\n");
+    }
+
+    function cols(C, k) {
+      return C.rows.map((p) => {
+        const v = [p.rm, p.n, p.ok];
+        return k === null ? v.join("\t") : v[k];
+      }).join("\n");
+    }
+
+    function rekapHorizontal(A, incTotal) {
+      const sm = (fn) => A.reduce((t, a) => t + fn(a), 0);
+      const totNrx = sm((a) => a.nrx), totOkrx = sm((a) => a.okrx);
+      const row = (label, arr, totVal) => {
+        const r = [label].concat(arr);
+        if (incTotal) r.push(totVal);
+        return r.join("\t");
+      };
+      return [
+        row("Metrik", A.map((a) => a.d), "Total"),
+        row("Jumlah pasien", A.map((a) => a.npt), sm((a) => a.npt)),
+        row("Jumlah resep", A.map((a) => a.nrx), totNrx),
+        row("Resep sesuai penuh", A.map((a) => a.okrx), totOkrx),
+        row("% sesuai", A.map((a) => pctStr(a.okrx, a.nrx)), pctStr(totOkrx, totNrx)),
+        row("Lembar kandidat", A.map((a) => a.pool), sm((a) => a.pool)),
+        row("Sampel", A.map((a) => a.s.length), sm((a) => a.s.length)),
+        row("Item di sampel", A.map((a) => a.tot), sm((a) => a.tot))
+      ].join("\n");
+    }
+
+    function rekapVertical(A, incTotal) {
+      const sm = (fn) => A.reduce((t, a) => t + fn(a), 0);
+      const totNrx = sm((a) => a.nrx), totOkrx = sm((a) => a.okrx);
+      const lines = ["Tanggal\tJumlah pasien\tJumlah resep\tResep sesuai penuh\t% sesuai\tLembar kandidat\tSampel\tItem di sampel"];
+      A.forEach((a) => {
+        lines.push([a.d, a.npt, a.nrx, a.okrx, pctStr(a.okrx, a.nrx), a.pool, a.s.length, a.tot].join("\t"));
+      });
+      if (incTotal) {
+        lines.push(["Total", sm((a) => a.npt), totNrx, totOkrx, pctStr(totOkrx, totNrx), sm((a) => a.pool), sm((a) => a.s.length), sm((a) => a.tot)].join("\t"));
+      }
+      return lines.join("\n");
+    }
+
+    function rekapSingleRow(A, key, incTotal) {
+      const sm = (fn) => A.reduce((t, a) => t + fn(a), 0);
+      let vals = [], totVal = "";
+      if (key === "tgl") { vals = A.map((a) => a.d); totVal = "Total"; }
+      else if (key === "npt") { vals = A.map((a) => a.npt); totVal = sm((a) => a.npt); }
+      else if (key === "nrx") { vals = A.map((a) => a.nrx); totVal = sm((a) => a.nrx); }
+      else if (key === "okrx") { vals = A.map((a) => a.okrx); totVal = sm((a) => a.okrx); }
+      else if (key === "pct") { vals = A.map((a) => pctStr(a.okrx, a.nrx)); totVal = pctStr(sm((a) => a.okrx), sm((a) => a.nrx)); }
+      else if (key === "pool") { vals = A.map((a) => a.pool); totVal = sm((a) => a.pool); }
+      else if (key === "s") { vals = A.map((a) => a.s.length); totVal = sm((a) => a.s.length); }
+      else if (key === "tot") { vals = A.map((a) => a.tot); totVal = sm((a) => a.tot); }
+      if (incTotal) vals.push(totVal);
+      return vals.join("\t");
+    }
+
+    function copyText(t, labelMsg) {
+      const msg = labelMsg || "Tersalin. Siap tempel di Excel.";
+      const a = document.createElement("textarea");
+      a.value = t;
+      a.style.position = "fixed";
+      a.style.opacity = "0";
+      document.body.appendChild(a);
+      a.select();
+      try {
+        document.execCommand("copy");
+        showToast(msg, false);
+      } catch (x) {
+        showToast("Gagal menyalin ke clipboard.", true);
+      }
+      a.remove();
+    }
+
+    function chk() {
+      const raw = nk($("rmq").value);
+      $("rmClear").classList.toggle("hidden", !raw);
+      const q = raw.replace(/^0+/, ""), o = $("rmo");
+      if (!q) { o.innerHTML = ""; return; }
+
+      const st = activeData();
+      const ord = activeOrd(st);
+      if (!st || !ord.length) {
+        o.innerHTML = `<p class="text-xs text-mute">Unggah Laporan ${activeLabel()} terlebih dahulu untuk mencari nomor RM.</p>`;
+        return;
+      }
+
+      let h = "";
+      ord.forEach((d) => {
+        const day = st.days[d];
+        let k = 0;
+        day.order.forEach((no) => {
+          const x = day.rx[no];
+          if (x.rm.replace(/^0+/, "") !== q) return;
+          k++;
+          const isBad = x.bad.length > 0;
+          const badge = isBad
+            ? `<span class="badge-neg px-2 py-0.5 rounded-full text-xs font-semibold">Dikeluarkan (${x.bad.length} dari ${x.it.length} item tidak sesuai)</span>`
+            : `<span class="badge-ok px-2 py-0.5 rounded-full text-xs font-semibold">Sesuai penuh (${x.it.length} item)</span>`;
+
+          h += `<div class="s-subtle rounded-lg p-3.5 space-y-2">` +
+            `<div class="flex flex-wrap items-center justify-between gap-2">` +
+              `<div class="text-xs sm:text-sm font-semibold text-ink tnum">` +
+                `<span class="badge-pri px-2 py-0.5 rounded text-xs mr-1.5">${d}</span>` +
+                `Lembar ke-${k} <span class="text-sec font-normal">&middot; ${esc(x.dr || "-")}</span>` +
+              `</div>${badge}` +
+            `</div>` +
+            `<div class="flex flex-wrap gap-1.5">` +
+              x.it.map((n, j) => {
+                const ok = x.ss[j];
+                return `<span class="text-xs px-2 py-0.5 rounded ${ok ? 'badge-ok' : 'badge-neg'}">${ok ? "\u2713 " : "\u2717 "}${esc(n)}</span>`;
+              }).join("") +
+            `</div></div>`;
+        });
+      });
+      o.innerHTML = h || `<p class="text-xs sm:text-sm text-mute">Nomor RM tidak ditemukan pada data ${activeLabel()}.</p>`;
+    }
+
+    // =========================================================================
+    // 8. EVENT LISTENERS (NATIVE FILE LABELS, DRAG & DROP, MODAL, SIDEBAR, TEMA)
+    // =========================================================================
+    // Native file inputs (tidak menggunakan JS .click())
+    ["obat", "alkes"].forEach((slot) => {
+      const slotEl = $("slot-" + slot);
+      const lblEl = $("lbl-" + slot);
+      const inputEl = $("file-" + slot);
+
+      // stopPropagation pada label agar tidak memicu klik kartu slot, TANPA preventDefault!
+      lblEl.addEventListener("click", (e) => {
+        e.stopPropagation();
+      });
+
+      inputEl.addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) loadExcelFile(f, slot, inputEl);
+      });
+
+      // Klik kartu slot hanya untuk berpindah tab aktif (Obat <-> Alkes)
+      slotEl.addEventListener("click", () => {
+        switchSource(slot);
+      });
+
+      slotEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          switchSource(slot);
+        }
+      });
+
+      // Drag & Drop pada kartu slot
+      ["dragenter", "dragover"].forEach((ev) => {
+        slotEl.addEventListener(ev, (e) => {
+          e.preventDefault();
+          slotEl.classList.add("is-dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach((ev) => {
+        slotEl.addEventListener(ev, (e) => {
+          e.preventDefault();
+          slotEl.classList.remove("is-dragover");
+        });
+      });
+      slotEl.addEventListener("drop", (e) => {
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) loadExcelFile(f, slot, null);
+      });
+    });
+
+    // Sidebar Mobile
+    const openSidebar = () => { $("sidebar").classList.add("is-open"); $("sidebarBackdrop").classList.add("is-open"); };
+    const closeSidebar = () => { $("sidebar").classList.remove("is-open"); $("sidebarBackdrop").classList.remove("is-open"); };
+    $("openSidebarBtn").addEventListener("click", openSidebar);
+    $("closeSidebarBtn").addEventListener("click", closeSidebar);
+    $("sidebarBackdrop").addEventListener("click", closeSidebar);
+
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        document.querySelectorAll(".nav-link").forEach((l) => l.classList.remove("is-active"));
+        link.classList.add("is-active");
+        closeSidebar();
+      });
+    });
+
+    // Modal Pengaturan Firebase
+    function openFbModal() {
+      const cfg = getSavedCustomConfig() || {};
+      $("fbWorkspaceId").value = CLOUD.workspaceId;
+      $("fbApiKey").value = cfg.apiKey || "";
+      $("fbProjectId").value = cfg.projectId || "";
+      $("fbAuthDomain").value = cfg.authDomain || "";
+      $("fbAppId").value = cfg.appId || "";
+      $("fbStorageBucket").value = cfg.storageBucket || "";
+      $("fbSenderId").value = cfg.messagingSenderId || "";
+      updateModalStatus();
+      $("fbModal").classList.remove("hidden");
+      closeSidebar();
+    }
+    function closeFbModal() { $("fbModal").classList.add("hidden"); }
+
+    $("openFirebaseBtn").addEventListener("click", openFbModal);
+    $("cloudStatusBadge").addEventListener("click", openFbModal);
+    $("closeFbModal").addEventListener("click", closeFbModal);
+    $("fbModal").addEventListener("click", (e) => { if (e.target === $("fbModal")) closeFbModal(); });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeSidebar(); closeFbModal(); }
+    });
+
+    $("saveFbConfigBtn").addEventListener("click", async () => {
+      const ws = sanitizeWsId($("fbWorkspaceId").value);
+      CLOUD.workspaceId = ws;
+      try { localStorage.setItem(STORAGE_WS_KEY, ws); } catch (e) {}
+
+      const apiKey = nk($("fbApiKey").value);
+      const projectId = nk($("fbProjectId").value);
+      if (apiKey && projectId) {
+        const cfg = {
+          apiKey,
+          projectId,
+          authDomain: nk($("fbAuthDomain").value) || `${projectId}.firebaseapp.com`,
+          appId: nk($("fbAppId").value),
+          storageBucket: nk($("fbStorageBucket").value),
+          messagingSenderId: nk($("fbSenderId").value)
+        };
+        try { localStorage.setItem(STORAGE_FB_KEY, JSON.stringify(cfg)); } catch (e) {}
+      } else {
+        try { localStorage.removeItem(STORAGE_FB_KEY); } catch (e) {}
+      }
+
+      closeFbModal();
+      await initFirebase();
+    });
+
+    $("reloadCloudBtn").addEventListener("click", async () => {
+      closeFbModal();
+      await loadAllFromCloud(true);
+    });
+
+    $("resetFbConfigBtn").addEventListener("click", async () => {
+      try {
+        localStorage.removeItem(STORAGE_FB_KEY);
+        localStorage.setItem(STORAGE_WS_KEY, "mutuinap-rsud");
+      } catch (e) {}
+      CLOUD.workspaceId = "mutuinap-rsud";
+      closeFbModal();
+      await initFirebase();
+      showToast("Konfigurasi Firebase dikembalikan ke default.", false);
+    });
+
+    $("deleteCloudObatBtn").addEventListener("click", () => deleteSlotFromCloud("obat"));
+    $("deleteCloudAlkesBtn").addEventListener("click", () => deleteSlotFromCloud("alkes"));
+
+    // Tema Terang / Gelap
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      try { localStorage.setItem("fornas_stripe_theme", theme); } catch (e) {}
+      const isDark = theme === "dark";
+      $("iconSun").classList.toggle("hidden", !isDark);
+      $("iconMoon").classList.toggle("hidden", isDark);
+      $("themeLabel").textContent = isDark ? "Mode Terang" : "Mode Gelap";
+    }
+    let initTheme = "light";
+    try {
+      const stored = localStorage.getItem("fornas_stripe_theme");
+      if (stored) initTheme = stored;
+      else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) initTheme = "dark";
+    } catch (e) {}
+    applyTheme(initTheme);
+    $("themeBtn").addEventListener("click", () => {
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    // Top Header Actions
+    $("topCopyBtn").addEventListener("click", () => {
+      if (window.__C) copyText(cols(window.__C, null), `3 kolom ${activeLabel()} (${window.__C.d}) tersalin. Siap tempel di Excel.`);
+    });
+    $("topPrintBtn").addEventListener("click", () => window.print());
+
+    // Delegasi Klik & Checkbox
+    document.addEventListener("change", (e) => {
+      if (e.target && e.target.id === "incTotalRow") incTotalState = e.target.checked;
+    });
+
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest && e.target.closest("button,[data-d],[data-del-d],[data-restore-d],[data-d-jump]");
+      if (!b) return;
+
+      const st = activeData();
+      if (b.getAttribute("data-del-d") && st) {
+        e.stopPropagation();
+        removeDate(b.getAttribute("data-del-d"));
+      } else if (b.getAttribute("data-restore-d") && st) {
+        restoreDate(b.getAttribute("data-restore-d"));
+      } else if (b.id === "restoreAllBtn" || b.id === "restoreAllEmptyBtn") {
+        restoreAllDates();
+      } else if (b.getAttribute("data-d-jump") && st) {
+        st.cur = b.getAttribute("data-d-jump");
+        render();
+        const sec = $("sec-sampel");
+        if (sec) sec.scrollIntoView({ behavior: "smooth" });
+      } else if (b.getAttribute("data-d") && st) {
+        st.cur = b.getAttribute("data-d");
+        render();
+      } else if (b.getAttribute("data-c") != null && window.__C) {
+        const idx = +b.getAttribute("data-c");
+        const names = ["No. RM", "Jumlah obat", "Jumlah sesuai Fornas"];
+        copyText(cols(window.__C, idx), `Kolom ${names[idx]} tersalin. Siap tempel di Excel.`);
+      } else if (b.getAttribute("data-row") && window.__A) {
+        const key = b.getAttribute("data-row");
+        copyText(rekapSingleRow(window.__A, key, incTotalState), `Baris ${b.textContent.trim()} (${activeLabel()}, ke samping) tersalin.`);
+      } else if (b.id === "cpRekapH" && window.__A) {
+        copyText(rekapHorizontal(window.__A, incTotalState), `Rekap ${activeLabel()} (ke samping/lengkap) tersalin. Siap tempel di Excel.`);
+      } else if (b.id === "cpRekapV" && window.__A) {
+        copyText(rekapVertical(window.__A, incTotalState), `Rekap ${activeLabel()} (vertikal) tersalin. Siap tempel di Excel.`);
+      } else if (b.id === "c1" && window.__C) {
+        copyText(cols(window.__C, null), `3 kolom ${activeLabel()} (${window.__C.d}) tersalin. Siap tempel di Excel.`);
+      } else if (b.id === "c2" && window.__A) {
+        copyText(tsv(window.__A), `Semua hari ${activeLabel()} tersalin. Siap tempel di Excel.`);
+      } else if (b.id === "pr") {
+        window.print();
+      } else if (b.id === "re" && st) {
+        st.seed = Math.floor(Math.random() * 1e6);
+        render();
+        scheduleMetadataSync();
+      }
+    });
+
+    // Pencarian RM & Parameter
+    $("rmq").addEventListener("input", chk);
+    $("rmClear").addEventListener("click", () => {
+      $("rmq").value = "";
+      chk();
+      $("rmq").focus();
+    });
+
+    ["n", "mn", "mx", "mode"].forEach((id) => {
+      $(id).addEventListener("change", () => {
+        render();
+        scheduleMetadataSync();
+      });
+    });
+
+    // Inisialisasi Awal
+    updateSlotUI();
+    render();
+    initFirebase();
+  </script>
+</body>
+</html>
+```
