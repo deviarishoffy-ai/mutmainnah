@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Mutu Inap - Sampling Kesesuaian Fornas</title>
+  <title>Mutma'innah — Sampling Kesesuaian Fornas</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230284C7'/%3E%3Cpath d='M25 15c0-1.657 1.343-3 3-3s3 1.343 3 3v16a1 1 0 0 0 1 1 1 1 0 0 0 1-1V15c0-1.657 1.343-3 3-3s3 1.343 3 3v16c0 5.523-4.477 10-10 10s-10-4.477-10-10V15zm7 26v10.5M32 54.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11 20a17 17 0 0 0 0 12M6 16a23 23 0 0 0 0 20M53 20a17 17 0 0 1 0 12M58 16a23 23 0 0 1 0 20' fill='none' stroke='%23BAE6FD' stroke-width='3.2' stroke-linecap='round' opacity='0.85'/%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -510,15 +510,18 @@
     <aside id="sidebar" class="app-sidebar noprint" aria-label="Navigasi utama">
       <div class="h-16 px-4 flex items-center justify-between border-b s-divider shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs tracking-tight shrink-0" style="background-color: var(--pri); color: var(--pri-ink);" aria-hidden="true">
-            MI
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background-color: #0284C7;" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M25 15c0-1.657 1.343-3 3-3s3 1.343 3 3v16a1 1 0 0 0 1 1 1 1 0 0 0 1-1V15c0-1.657 1.343-3 3-3s3 1.343 3 3v16c0 5.523-4.477 10-10 10s-10-4.477-10-10V15zm7 26v10.5M32 54.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11 20a17 17 0 0 0 0 12M6 16a23 23 0 0 0 0 20M53 20a17 17 0 0 1 0 12M58 16a23 23 0 0 1 0 20" stroke="#BAE6FD" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+            </svg>
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
-              <span class="text-sm font-bold tracking-tight text-ink truncate">Mutu Inap</span>
+              <span class="text-sm font-bold tracking-tight text-ink truncate">Mutma'innah</span>
               <span id="sidebarSourceBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full badge-pri shrink-0">Obat</span>
             </div>
-            <div class="text-[11px] font-medium text-mute truncate">Audit Fornas</div>
+            <div class="text-[11px] font-medium text-mute truncate">Mutu Rawat Inap</div>
           </div>
         </div>
         <button id="closeSidebarBtn" type="button" class="mobile-only p-2 rounded-lg text-sec hover:text-ink min-h-[40px] min-w-[40px] items-center justify-center" aria-label="Tutup menu navigasi">
@@ -873,7 +876,7 @@
       <div class="flex flex-wrap items-center gap-2 pt-3 border-t s-divider">
         <button id="saveFbConfigBtn" type="button" class="btn-primary rounded-lg px-4 py-2 text-xs font-semibold min-h-[38px]">Simpan &amp; Hubungkan</button>
         <button id="reloadCloudBtn" type="button" class="btn-secondary rounded-lg px-3.5 py-2 text-xs font-medium min-h-[38px]">Muat Ulang dari Cloud</button>
-        <button id="resetFbConfigBtn" type="button" class="btn-secondary rounded-lg px-3 py-2 text-xs font-medium min-h-[38px]">Reset Config</button>
+        <button id="resetFbConfigBtn" type="button" class="btn-secondary rounded-lg px-3 py-2 text-xs font-medium min-h-[38px]">Reset ke Default</button>
       </div>
 
       <!-- Hapus Data Slot di Cloud -->
@@ -906,6 +909,17 @@
     const STORAGE_WS_KEY = "mutuinap_workspace_id_v1";
     const STORAGE_CACHE_PREFIX = "mutuinap_local_cache_v1_";
     const CHUNK_SIZE = 5; // 5 hari per dokumen Firestore (aman dari limit 1 MB)
+
+    // Konfigurasi Firebase bawaan (otomatis terhubung di semua perangkat)
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCVI0t-PzZstum_FCp-b5EXp_a5lR6OVaw",
+      authDomain: "mutmainnah-49139.firebaseapp.com",
+      projectId: "mutmainnah-49139",
+      storageBucket: "mutmainnah-49139.firebasestorage.app",
+      messagingSenderId: "361929961313",
+      appId: "1:361929961313:web:c198e695a4699d333cdf20",
+      measurementId: "G-37KMY9GS8B"
+    };
 
     const STATE = {
       obat: null,   // { days, allOrd, removedDates: Set, cur, filename, seed, uploadedAt, synced }
@@ -993,17 +1007,17 @@
     function updateModalStatus() {
       const box = $("fbModalStatus");
       if (!box) return;
-      const modeText = CLOUD.mode === "canvas"
-        ? "Firebase Canvas (Otomatis Aktif)"
+      const modeText = CLOUD.mode === "default"
+        ? "Firebase Mutma'innah (Default Aktif)"
         : CLOUD.mode === "custom"
-          ? "Firebase Mandiri (Konfigurasi Sendiri)"
+          ? "Firebase Mandiri (Konfigurasi Kustom)"
           : "Mode Lokal (Offline)";
       const errHtml = CLOUD.lastError
         ? `<div style="color: var(--neg-ink);" class="font-medium mt-1">Catatan: ${esc(CLOUD.lastError)}</div>`
         : "";
       box.innerHTML =
         `<div class="font-semibold text-ink">Status: ${modeText}</div>` +
-        `<div class="text-sec">Workspace ID aktif: <span class="font-mono font-semibold text-pri">${esc(CLOUD.workspaceId)}</span></div>` +
+        `<div class="text-sec">Project ID: <span class="font-mono font-semibold text-ink">${esc(getActiveFirebaseConfig().projectId || "-")}</span> &middot; Workspace: <span class="font-mono font-semibold text-pri">${esc(CLOUD.workspaceId)}</span></div>` +
         errHtml;
     }
 
@@ -1023,20 +1037,36 @@
       }
     }
 
+    function getActiveFirebaseConfig() {
+      const customCfg = getSavedCustomConfig();
+      if (customCfg && customCfg.apiKey && customCfg.projectId) return customCfg;
+      return DEFAULT_FIREBASE_CONFIG;
+    }
+
+    function translateFirebaseError(err) {
+      const code = err && err.code ? err.code : "";
+      if (code === "auth/unauthorized-domain") {
+        return `Domain "${location.hostname}" belum ditambahkan di Firebase Console → Authentication → Settings → Authorized domains.`;
+      }
+      if (code === "auth/operation-not-allowed") {
+        return "Login Anonymous belum diaktifkan di Firebase Console → Authentication → Sign-in method.";
+      }
+      if (code === "permission-denied") {
+        return "Izin Firestore (Rules) menolak akses. Pastikan Rules sudah dipublikasikan di Firebase Console.";
+      }
+      if (code === "unavailable") {
+        return "Tidak dapat menjangkau server Firebase. Periksa koneksi internet perangkat.";
+      }
+      return (err && err.message) ? err.message : "Gagal menghubungkan ke Firebase.";
+    }
+
     function getSlotDocRef(slot) {
       const ws = CLOUD.workspaceId;
-      if (CLOUD.mode === "canvas") {
-        // Strict Canvas Path: /artifacts/{appId}/public/data/{collectionName}
-        return doc(CLOUD.db, "artifacts", CLOUD.appId, "public", "data", "mutuinap_meta", `${ws}__${slot}`);
-      }
       return doc(CLOUD.db, "mutuinap_workspaces", ws, "slots", slot);
     }
 
     function getChunkDocRef(slot, chunkIndex) {
       const ws = CLOUD.workspaceId;
-      if (CLOUD.mode === "canvas") {
-        return doc(CLOUD.db, "artifacts", CLOUD.appId, "public", "data", "mutuinap_chunks", `${ws}__${slot}__c${chunkIndex}`);
-      }
       return doc(CLOUD.db, "mutuinap_workspaces", ws, "slots", slot, "chunks", `c${chunkIndex}`);
     }
 
@@ -1052,56 +1082,35 @@
       } catch (e) {}
 
       const customCfg = getSavedCustomConfig();
-      let cfg = null;
-      let targetMode = "offline";
-
-      if (customCfg && customCfg.apiKey && customCfg.projectId) {
-        cfg = customCfg;
-        targetMode = "custom";
-      } else if (typeof window.__firebase_config !== "undefined" && window.__firebase_config) {
-        try {
-          cfg = JSON.parse(window.__firebase_config);
-          targetMode = "canvas";
-        } catch (e) {
-          cfg = null;
-        }
-      }
-
-      if (!cfg) {
-        CLOUD.mode = "offline";
-        setCloudStatus("warn", "Mode Lokal (Offline)");
-        loadAllFromLocalCache();
-        return;
-      }
+      const isCustom = !!(customCfg && customCfg.apiKey && customCfg.projectId);
+      const cfg = isCustom ? customCfg : DEFAULT_FIREBASE_CONFIG;
 
       try {
         CLOUD.app = initializeApp(cfg);
         CLOUD.db = getFirestore(CLOUD.app);
         CLOUD.auth = getAuth(CLOUD.app);
-        CLOUD.mode = targetMode;
+        CLOUD.mode = isCustom ? "custom" : "default";
 
-        // Auth SEBELUM operasi Firestore
-        if (targetMode === "canvas" && typeof window.__initial_auth_token !== "undefined" && window.__initial_auth_token) {
-          const cred = await signInWithCustomToken(CLOUD.auth, window.__initial_auth_token);
+        // Auth Anonymous SEBELUM operasi Firestore
+        try {
+          const cred = await signInAnonymously(CLOUD.auth);
           CLOUD.user = cred.user;
-        } else {
-          try {
-            const cred = await signInAnonymously(CLOUD.auth);
-            CLOUD.user = cred.user;
-          } catch (authErr) {
-            if (targetMode === "canvas") throw authErr;
-            // Untuk Firebase mandiri, jika Anonymous Auth tidak diaktifkan, lanjutkan (bisa berhasil jika Rules terbuka)
-            CLOUD.user = null;
-          }
+        } catch (authErr) {
+          CLOUD.lastError = translateFirebaseError(authErr);
+          CLOUD.user = null;
         }
 
         CLOUD.ready = true;
-        setCloudStatus("ok", "Tersimpan di Firebase");
+        if (CLOUD.lastError) {
+          setCloudStatus("warn", "Cloud Terbatas");
+        } else {
+          setCloudStatus("ok", "Tersimpan di Firebase");
+        }
         await loadAllFromCloud(false);
       } catch (err) {
         CLOUD.mode = "offline";
         CLOUD.ready = false;
-        CLOUD.lastError = err.message || "Gagal menghubungkan Firebase.";
+        CLOUD.lastError = translateFirebaseError(err);
         setCloudStatus("err", "Koneksi Cloud Gagal");
         loadAllFromLocalCache();
       }
@@ -2087,7 +2096,7 @@
 
     // Modal Pengaturan Firebase
     function openFbModal() {
-      const cfg = getSavedCustomConfig() || {};
+      const cfg = getActiveFirebaseConfig();
       $("fbWorkspaceId").value = CLOUD.workspaceId;
       $("fbApiKey").value = cfg.apiKey || "";
       $("fbProjectId").value = cfg.projectId || "";
@@ -2251,4 +2260,3 @@
   </script>
 </body>
 </html>
-```
